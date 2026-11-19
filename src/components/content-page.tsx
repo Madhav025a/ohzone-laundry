@@ -309,6 +309,22 @@ export function ResidentialContent() {
               connect to the cold-water supply. It is a Water Energy product, not Ohzone’s
               announced Pro-O3 system.
             </p>
+            <p>
+              The unit is small enough to mount above a home washing machine, where it draws on
+              oxygen in the surrounding air and converts some of it into ozone (O₃). That ozone is
+              introduced into the incoming water before it reaches the washer, so the machine
+              itself needs no modification.
+            </p>
+            <p>
+              Because it works with the cold-water supply, the Storm Deluxe lets households try
+              ozone-assisted washing without heating water for every load. Depending on the
+              application, ozone-assisted washing can reduce hot-water demand and conventional
+              chemical use while supporting odor management and fabric care.
+            </p>
+            <p>
+              Installation requirements and compatibility must be checked with the manufacturer
+              and a qualified installer before any purchase.
+            </p>
             <External href="https://waterenergy.com/product/storm-deluxe/">
               Explore Storm Deluxe
             </External>
