@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { business, directionsUrl } from "@/lib/ohzone";
 import { ArticleReader } from "@/components/article-reader";
 import { OpenNow, LoadEstimator } from "@/components/visit-tools";
+import { CommercialCalculator } from "@/components/commercial-calculator";
 import { LocationMap } from "@/components/location-map";
 import { OzoneSequence, WashComparison, SavingsCalculator } from "@/components/ozone-tools";
 import { RescueStepper, DetergentChecker } from "@/components/community-tools";
@@ -376,6 +377,7 @@ export function CommercialContent() {
           their own sanitation and regulatory requirements.
         </p>
       </Block>
+      <CommercialCalculator />
       <GuidePhoto
         url={stormOplInstallation.url}
         alt="Two Storm OPL Deluxe units wall-mounted above a commercial washer in a laundry facility"

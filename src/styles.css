@@ -1166,6 +1166,39 @@ details p {
 .tool-field input:focus-visible, .tool-field select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .tool-result { display: grid; gap: 9px; background: var(--mint); color: var(--ocean); padding: 20px; border-left: 3px solid var(--primary); margin-top: 20px; font-size: 13px; line-height: 1.7; }
 .tool-result strong { font-size: 21px; }
+
+/* Commercial ozone savings calculator. */
+.commercial-calculator .calc-input-suffix { position: relative; display: block; }
+.commercial-calculator .calc-input-suffix input { padding-right: 44px; }
+.commercial-calculator .calc-input-suffix > span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); font-size: 12px; pointer-events: none; }
+.calc-error { color: var(--destructive); font-size: 12px; margin: 0 0 12px; }
+.calc-actions { display: flex; gap: 10px; align-items: center; }
+.calc-results { margin-top: 28px; }
+.calc-highlight { background: var(--mint); color: var(--ocean); border-left: 3px solid var(--primary); padding: 24px; display: grid; gap: 6px; }
+.calc-highlight-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.calc-highlight strong { font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.calc-highlight-sub { font-size: 13px; color: var(--ocean); opacity: 0.85; }
+.calc-bars { display: grid; gap: 12px; margin-top: 16px; }
+.calc-bar-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; font-size: 12px; }
+.calc-bar-track { background: var(--background); border-radius: 3px; height: 10px; overflow: hidden; }
+.calc-bar { height: 100%; border-radius: 3px; }
+.calc-bar-without { background: var(--muted-foreground); }
+.calc-bar-with { background: var(--primary); }
+.calc-bar-value { font-variant-numeric: tabular-nums; font-weight: 650; }
+.calc-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 26px 0 10px; }
+.calc-tab { border: 1px solid var(--border); background: var(--background); color: var(--foreground); border-radius: 4px; padding: 8px 16px; font-size: 12px; font-weight: 650; cursor: pointer; }
+.calc-tab-active { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.calc-note { font-size: 12px; color: var(--muted-foreground); margin: 0 0 12px; }
+.calc-table-wrap { overflow-x: auto; }
+.calc-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.calc-table th, .calc-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.calc-table thead th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted-foreground); }
+.calc-table td { text-align: right; }
+.calc-table thead th:not(:first-child) { text-align: right; }
+.calc-with-col { color: var(--primary); font-weight: 650; }
+.calc-total-row th, .calc-total-row td { font-weight: 750; border-top: 2px solid var(--border); }
+.calc-savings-row th, .calc-savings-row td { background: var(--mint); color: var(--ocean); font-weight: 750; }
+.calc-disclaimer { font-size: 11px; color: var(--muted-foreground); line-height: 1.7; margin-top: 18px; }
 .step-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
 .step-nav button { height: auto; min-height: 36px; white-space: normal; text-align: left; font-size: 12px; }
 .step-controls { display: flex; justify-content: center; align-items: center; gap: 16px; font-size: 12px; margin-top: 20px; }
