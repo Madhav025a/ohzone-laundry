@@ -354,12 +354,6 @@ export function ResidentialContent() {
               depend on the equipment and washing practices; no local water-quality improvement is
               guaranteed.
             </p>
-            <p>
-              The document is a starting point rather than a sales pitch. Installation requirements
-              and compatibility must be checked with the manufacturer and a qualified installer,
-              and Dave welcomes questions from households curious about whether a residential
-              ozone unit fits their home.
-            </p>
           </div>
           <GuidePhoto
             className="side-photo"
