@@ -1121,7 +1121,7 @@ details p {
 .photo-side {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  align-items: center;
+  align-items: start;
   gap: 38px;
 }
 .photo-side-copy {
@@ -1142,8 +1142,13 @@ details p {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+  .photo-side .guide-photo {
+    margin: 0 auto;
+    max-width: 420px;
+  }
   .photo-side .guide-photo img {
-    max-width: 330px;
+    width: 100%;
+    max-width: 100%;
   }
 }
 
