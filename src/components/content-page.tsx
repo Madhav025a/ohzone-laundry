@@ -380,6 +380,9 @@ export function ResidentialContent() {
         <Button asChild variant="outline">
           <Link to="/storm-systems">Compare Storm systems</Link>
         </Button>
+        <Button asChild>
+          <Link to="/contact" search={{ topic: "residential" }}>Ask about Storm Deluxe <ArrowRight /></Link>
+        </Button>
       </div>
     </>
   );
@@ -398,6 +401,9 @@ export function CommercialContent() {
           system, wash program, water conditions, and laundry requirements. Facilities must validate
           their own sanitation and regulatory requirements.
         </p>
+        <Button asChild>
+          <Link to="/contact" search={{ topic: "commercial" }}>Request a commercial consultation <ArrowRight /></Link>
+        </Button>
       </Block>
       <GuidePhoto
         url={stormOplInstallation.url}
@@ -426,6 +432,12 @@ export function CommercialContent() {
         <External href="https://pro-o3.com/">Visit Pro-O3</External>
       </Block>
       <CommercialCalculator />
+      <Block title="Discuss your facility">
+        <p>Share your facility type and approximate daily pounds so Dave can understand your laundry operation.</p>
+        <Button asChild>
+          <Link to="/contact" search={{ topic: "commercial" }}>Start a commercial inquiry <ArrowRight /></Link>
+        </Button>
+      </Block>
     </>
   );
 }
@@ -762,9 +774,9 @@ export function ShelterContent() {
         </p>
         <div className="flex flex-wrap gap-3">
           <Button asChild>
-            <a href={`mailto:${business.initiativeEmail}`}>
+            <Link to="/contact" search={{ topic: "shelter" }}>
               <Mail /> Contact Dave
-            </a>
+            </Link>
           </Button>
           <Button variant="outline" onClick={share}>
             {copied ? <Check /> : <Copy />}
@@ -873,6 +885,11 @@ export function PrivacyContent() {
           Links to maps, equipment manufacturers, DexterPay, and other resources open services with
           their own privacy policies. If you contact Dave by email, your email service sends your
           message and contact details to him.
+        </p>
+        <p>
+          If you use the contact form, Ohzone stores your name, email, optional phone number,
+          inquiry topic, optional facility details, message, and submission time in Lovable Cloud
+          to review your inquiry and respond. These submissions are not publicly accessible.
         </p>
       </Block>
       <Block title="Technical services">

@@ -1,4 +1,5 @@
 # Ohzone website revamp
+- [ ] Add and verify the contact form, private saved inquiries, and topic-specific links.
 - [x] Build the homepage and dedicated educational, equipment, community, and visit pages.
 - [x] Verify navigation, mobile layout, content rules, and page metadata.
 - [x] Add local search essentials and save the finished website.

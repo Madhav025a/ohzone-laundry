@@ -648,6 +648,26 @@ main :is(.step-controls, .calc-actions) + p {
   font-size: 9px;
   opacity: 0.7;
 }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+.contact-form { display: grid; gap: 22px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.form-field { display: grid; gap: 8px; min-width: 0; }
+.form-field input, .form-field textarea, .form-select { background: var(--card); min-height: 44px; }
+.form-select { width: 100%; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0 12px; font-size: 14px; color: var(--foreground); }
+.form-select:focus-visible { outline: 2px solid var(--primary); }
+.form-field [aria-invalid="true"] { border-color: var(--destructive); }
+.field-error, .form-notice { color: var(--destructive); font-size: 13px; margin: 0; }
+.commercial-fields { border: 1px solid var(--border); background: var(--mint); border-radius: var(--radius-lg); padding: 18px; }
+.commercial-fields legend { font-weight: 700; color: var(--ocean); padding-inline: 6px; }
+.form-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact-aside { background: var(--ocean); color: var(--on-ocean); border-radius: var(--radius-lg); padding: 28px; display: grid; gap: 16px; }
+.contact-aside h2 { color: var(--on-ocean); font-size: 22px; margin: 0; }
+.contact-aside a, .contact-aside p { display: flex; gap: 10px; color: var(--on-ocean); margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+.contact-aside svg { width: 18px; flex: none; color: var(--aqua); }
+.contact-success { display: grid; gap: 12px; justify-items: start; }
+.contact-success > svg { color: var(--primary); width: 36px; height: 36px; }
+.contact-success h2 { margin: 0; }
+@media (max-width: 800px) { .contact-layout, .form-grid { grid-template-columns: 1fr; } }
 .page-heading {
   background: var(--mint);
   padding-block: 60px;

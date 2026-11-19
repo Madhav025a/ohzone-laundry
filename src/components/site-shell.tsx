@@ -12,6 +12,7 @@ const nav = [
   { to: "/residential-ozone", label: "Home & Business" },
   { to: "/animal-shelter-initiative", label: "Community" },
   { to: "/location", label: "Location & Contact" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 export function Wordmark() {
   return (
@@ -120,6 +121,7 @@ export function SiteFooter() {
               <Link to="/why-ozone">Why ozone?</Link>
               <Link to="/equipment">Our equipment</Link>
               <Link to="/location">Plan your visit</Link>
+              <Link to="/contact">Contact form</Link>
             </div>
           </div>
           <div>

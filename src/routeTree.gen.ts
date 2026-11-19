@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AnimalShelterInitiativeRouteImport } from './routes/animal-shelter-initiative'
 import { Route as CommercialOzoneRouteImport } from './routes/commercial-ozone'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EquipmentRouteImport } from './routes/equipment'
 import { Route as LocationRouteImport } from './routes/location'
 import { Route as OzoneNewsRouteImport } from './routes/ozone-news'
@@ -39,6 +40,11 @@ const AnimalShelterInitiativeRoute = AnimalShelterInitiativeRouteImport.update({
 const CommercialOzoneRoute = CommercialOzoneRouteImport.update({
   id: '/commercial-ozone',
   path: '/commercial-ozone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EquipmentRoute = EquipmentRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/animal-shelter-initiative': typeof AnimalShelterInitiativeRoute
   '/commercial-ozone': typeof CommercialOzoneRoute
+  '/contact': typeof ContactRoute
   '/equipment': typeof EquipmentRoute
   '/location': typeof LocationRoute
   '/ozone-news': typeof OzoneNewsRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/animal-shelter-initiative': typeof AnimalShelterInitiativeRoute
   '/commercial-ozone': typeof CommercialOzoneRoute
+  '/contact': typeof ContactRoute
   '/equipment': typeof EquipmentRoute
   '/location': typeof LocationRoute
   '/ozone-news': typeof OzoneNewsRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/animal-shelter-initiative': typeof AnimalShelterInitiativeRoute
   '/commercial-ozone': typeof CommercialOzoneRoute
+  '/contact': typeof ContactRoute
   '/equipment': typeof EquipmentRoute
   '/location': typeof LocationRoute
   '/ozone-news': typeof OzoneNewsRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/animal-shelter-initiative'
     | '/commercial-ozone'
+    | '/contact'
     | '/equipment'
     | '/location'
     | '/ozone-news'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/animal-shelter-initiative'
     | '/commercial-ozone'
+    | '/contact'
     | '/equipment'
     | '/location'
     | '/ozone-news'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/animal-shelter-initiative'
     | '/commercial-ozone'
+    | '/contact'
     | '/equipment'
     | '/location'
     | '/ozone-news'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AnimalShelterInitiativeRoute: typeof AnimalShelterInitiativeRoute
   CommercialOzoneRoute: typeof CommercialOzoneRoute
+  ContactRoute: typeof ContactRoute
   EquipmentRoute: typeof EquipmentRoute
   LocationRoute: typeof LocationRoute
   OzoneNewsRoute: typeof OzoneNewsRoute
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/commercial-ozone'
       fullPath: '/commercial-ozone'
       preLoaderRoute: typeof CommercialOzoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/equipment': {
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AnimalShelterInitiativeRoute: AnimalShelterInitiativeRoute,
   CommercialOzoneRoute: CommercialOzoneRoute,
+  ContactRoute: ContactRoute,
   EquipmentRoute: EquipmentRoute,
   LocationRoute: LocationRoute,
   OzoneNewsRoute: OzoneNewsRoute,
