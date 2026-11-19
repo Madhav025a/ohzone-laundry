@@ -378,7 +378,15 @@
   color: var(--primary);
   font-size: 12px;
   font-weight: 750;
-  margin-top: 14px;
+  margin-top: 24px;
+}
+/* Keep prose separate from calls to action without changing button-group gaps. */
+main p + :is([data-slot="button"], :has(> [data-slot="button"])) {
+  margin-block-start: 24px;
+}
+main [data-slot="button"] + p,
+main :is(.step-controls, .calc-actions) + p {
+  margin-block-start: 24px;
 }
 .center-heading {
   text-align: center;

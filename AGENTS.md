@@ -39,3 +39,4 @@ use the editor.
 - Keep interactive hours, estimate formulas, and detergent checks in browser-safe tested helpers; adjustable examples must not imply measured business performance.
 - Dynamically import Leaflet inside an effect and use attributed OpenStreetMap tiles; browser-only map imports must not enter SSR evaluation.
 - Keep educational comparisons explicitly illustrative and use the same photograph without simulated cleaning changes; no unsupplied efficacy evidence is implied.
+- Identify shared buttons with data-slot="button" so page-level prose spacing also applies to linked and grouped actions without affecting navigation.
