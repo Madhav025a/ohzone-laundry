@@ -17,6 +17,10 @@ import { ArticleReader } from "@/components/article-reader";
 import { classifyRescuedDetergent, rescueGuide, type DetergentCondition } from "@/lib/rescue-guide";
 import kabuka from "@/assets/kabuka.asset.json";
 import stormPhoto from "@/assets/storm-deluxe.asset.json";
+import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
+import stormDeluxeUnit from "@/assets/storm-deluxe-unit.asset.json";
+import stormOplInstallation from "@/assets/storm-opl-installation.asset.json";
+import homeConcept from "@/assets/home-laundry-concept.asset.json";
 import collection from "@/assets/rescue-collection.asset.json";
 import rescueSign from "@/assets/rescue-sign.asset.json";
 import cut from "@/assets/rescue-cut.asset.json";
@@ -70,9 +74,19 @@ export function Placeholder({ label }: { label: string }) {
     </div>
   );
 }
-function GuidePhoto({ url, alt, caption }: { url: string; alt: string; caption: string }) {
+function GuidePhoto({
+  url,
+  alt,
+  caption,
+  className,
+}: {
+  url: string;
+  alt: string;
+  caption: string;
+  className?: string;
+}) {
   return (
-    <figure className="guide-photo">
+    <figure className={className ? `guide-photo ${className}` : "guide-photo"}>
       <img src={url} alt={alt} loading="lazy" />
       <figcaption>{caption}</figcaption>
     </figure>
@@ -270,6 +284,12 @@ export function ResidentialContent() {
         </p>
       </Block>
       <GuidePhoto
+        className="wide-photo"
+        url={homeConcept.url}
+        alt="A bright home laundry room with a front-load washer and dryer and a wall-mounted ozone laundry unit"
+        caption="Illustrative concept image of a home laundry room with a wall-mounted ozone unit. Not an Ohzone facility or a real Erie home."
+      />
+      <GuidePhoto
         url={stormPhoto.url}
         alt="Water Energy Storm Deluxe unit mounted above a residential washing machine"
         caption="Actual photograph supplied in Dave’s Erie residential laundering document. This is a home installation, not Ohzone’s Pro-O3 system."
@@ -302,6 +322,12 @@ export function ResidentialContent() {
           Explore Storm Deluxe
         </External>
       </Block>
+      <GuidePhoto
+        className="unit-photo"
+        url={stormDeluxeUnit.url}
+        alt="Water Energy Storm Deluxe residential ozone laundry unit"
+        caption="Water Energy Storm Deluxe. Manufacturer product image, shown for education only."
+      />
       <Block title="A first conversation for the Erie community">
         <p>
           Dave’s “Residential Laundering Strategy for the Erie Community—First Contact” introduces a
@@ -350,7 +376,11 @@ export function CommercialContent() {
           their own sanitation and regulatory requirements.
         </p>
       </Block>
-      <Placeholder label="Commercial ozone laundry equipment" />
+      <GuidePhoto
+        url={stormOplInstallation.url}
+        alt="Two Storm OPL Deluxe units wall-mounted above a commercial washer in a laundry facility"
+        caption="Storm OPL Deluxe units installed above a commercial washer. Photograph of a Water Energy installation — not Ohzone’s facility or equipment."
+      />
       <Block title="Water Energy’s Storm OPL Deluxe">
         <p>
           The Storm OPL Deluxe is a Water Energy product intended for commercial washer
@@ -392,24 +422,25 @@ export function StormContent() {
             type: "Residential ozone laundry",
             url: "https://waterenergy.com/product/storm-deluxe/",
             copy: "A compact ozone laundry unit designed for home washing machines, connecting to the cold-water supply.",
+            photo: stormDeluxeUnit,
+            caption: "Water Energy Storm Deluxe. Manufacturer product image.",
           },
           {
             name: "Storm OPL Deluxe",
             type: "Commercial / on-premise laundry",
             url: "https://waterenergy.com/product/storm-opl-deluxe/",
             copy: "Designed for larger commercial washer applications and on-premise laundry environments.",
+            photo: stormOplUnit,
+            caption: "Water Energy Storm OPL Deluxe. Manufacturer product image.",
           },
         ].map((p) => (
           <article key={p.name} className="product-card">
-            {p.name === "Storm Deluxe" ? (
-              <GuidePhoto
-                url={stormPhoto.url}
-                alt="Storm Deluxe above a home washing machine"
-                caption="Home installation shown in Dave’s supplied Erie document."
-              />
-            ) : (
-              <Placeholder label={`${p.name} product photograph`} />
-            )}
+            <GuidePhoto
+              className="unit-photo"
+              url={p.photo.url}
+              alt={`${p.name} ozone laundry unit`}
+              caption={p.caption}
+            />
             <span className="product-label">{p.type}</span>
             <h3>{p.name}</h3>
             <p>{p.copy}</p>
@@ -421,6 +452,11 @@ export function StormContent() {
           </article>
         ))}
       </div>
+      <GuidePhoto
+        url={stormOplInstallation.url}
+        alt="Two Storm OPL Deluxe units wall-mounted above a commercial washer in a laundry facility"
+        caption="Storm OPL Deluxe units wall-mounted above a commercial washer. Photograph of a Water Energy installation — not Ohzone’s facility or equipment."
+      />
       <Block title="A resource, not a sales promise">
         <p>
           Ohzone does not manufacture these units. No product price, availability, guarantee, or

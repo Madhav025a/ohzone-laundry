@@ -20,6 +20,7 @@ import laundryImage from "@/assets/laundry-reference.asset.json";
 import dogImage from "@/assets/kabuka.asset.json";
 import articlePage from "@/assets/ozone-news-page-20.asset.json";
 import stormPhoto from "@/assets/storm-deluxe.asset.json";
+import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead(
@@ -314,9 +315,16 @@ function Home() {
               </Link>
             </article>
             <article className="product-card">
-              <div className="icon-well">
-                <WashingMachine />
-              </div>
+              <figure className="home-product-photo unit-photo">
+                <img
+                  src={stormOplUnit.url}
+                  alt="Water Energy Storm OPL Deluxe commercial ozone laundry unit"
+                  loading="lazy"
+                />
+                <figcaption>
+                  Storm OPL Deluxe. Manufacturer product image, shown for education only.
+                </figcaption>
+              </figure>
               <div className="product-label mt-6">AT WORK · WATER ENERGY STORM OPL DELUXE</div>
               <h3>A new approach at scale.</h3>
               <p>

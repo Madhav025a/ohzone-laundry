@@ -10,3 +10,5 @@
 - [x] Add confirmed daily hours, both phone numbers, and general contact email.
 - [x] Align ozone availability with the latest coming-soon update throughout the site.
 - [x] Verify contact links and hours, then save the update.
+- [x] Add the supplied Storm unit photos: two product shots and the wall-mounted installation.
+- [x] Place the residential laundry-room concept image, labeled as illustrative.

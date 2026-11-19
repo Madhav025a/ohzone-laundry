@@ -1084,3 +1084,21 @@ details p {
     height: 300px;
   }
 }
+/* Manufacturer product cutouts sit on the page, not in a photo panel */
+.guide-photo.unit-photo img,
+.home-product-photo.unit-photo img {
+  background: transparent;
+  border-radius: 0;
+  object-fit: contain;
+}
+.guide-photo.unit-photo img {
+  max-height: 340px;
+  padding: 10px 0;
+}
+.home-product-photo.unit-photo img {
+  height: auto;
+  max-height: 220px;
+}
+.guide-photo.wide-photo img {
+  max-height: 640px;
+}
