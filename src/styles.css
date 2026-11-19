@@ -1107,20 +1107,27 @@ details p {
     height: 300px;
   }
 }
-/* Manufacturer product cutouts sit on the page, not in a photo panel */
+/* Matching product stages keep paired cutouts and captions aligned. */
 .guide-photo.unit-photo img,
 .home-product-photo.unit-photo img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  max-height: none;
+  padding: 24px;
   background: transparent;
   border-radius: 0;
   object-fit: contain;
+  object-position: center;
 }
 .guide-photo.unit-photo img {
-  max-height: 340px;
-  padding: 10px 0;
+  height: 300px;
 }
-.home-product-photo.unit-photo img {
-  height: auto;
-  max-height: 220px;
+.product-card .guide-photo.unit-photo img {
+  height: 220px;
+}
+.product-card .unit-photo figcaption {
+  min-height: 34px;
 }
 .guide-photo.wide-photo img {
   max-height: 640px;
