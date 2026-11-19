@@ -419,7 +419,7 @@ function Home() {
               Meet the detergent rescue initiative <ArrowRight size={16} />
             </Link>
           </div>
-          <figure className="photo-frame">
+          <figure className="photo-frame photo-contain">
             <img
               src={dogImage.url}
               alt="Kabuka, Dave Heberle’s Anatolian Shepherd, rescued through The ANNA Shelter"

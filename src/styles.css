@@ -344,6 +344,10 @@
   object-fit: cover;
   border-radius: 6px;
 }
+.photo-frame.photo-contain img {
+  object-fit: contain;
+  background: var(--muted);
+}
 .photo-frame figcaption {
   font-size: 9px;
   color: var(--muted-foreground);
