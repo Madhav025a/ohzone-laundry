@@ -14,6 +14,7 @@ import {
   Wind,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { OpenNow } from "@/components/visit-tools";
 import { business, pageHead } from "@/lib/ohzone";
 import heroImage from "@/assets/laundromat-stock.asset.json";
 import laundryImage from "@/assets/laundry-reference.asset.json";
@@ -443,6 +444,7 @@ function Home() {
               {business.street} · Erie, PA {business.postalCode}
             </p>
             <p>Open every day · {business.hours.display}</p>
+            <OpenNow />
           </div>
           <Button asChild size="lg">
             <Link to="/location">

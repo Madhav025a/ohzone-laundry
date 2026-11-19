@@ -14,6 +14,10 @@ import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { business, directionsUrl } from "@/lib/ohzone";
 import { ArticleReader } from "@/components/article-reader";
+import { OpenNow, LoadEstimator } from "@/components/visit-tools";
+import { LocationMap } from "@/components/location-map";
+import { OzoneSequence, WashComparison, SavingsCalculator } from "@/components/ozone-tools";
+import { RescueStepper, DetergentChecker } from "@/components/community-tools";
 import { classifyRescuedDetergent, rescueGuide, type DetergentCondition } from "@/lib/rescue-guide";
 import kabuka from "@/assets/kabuka.asset.json";
 import stormPhoto from "@/assets/storm-deluxe.asset.json";
@@ -146,20 +150,9 @@ export function OzoneContent() {
           laundering, a system generates ozone from oxygen and introduces it into water. That
           ozonated water is then used in the washing process.
         </p>
-        <div className="process">
-          {[
-            "Oxygen in air",
-            "Ozone generation",
-            "Ozone into water",
-            "Washing machine",
-            "Laundry cycle",
-          ].map((x, i) => (
-            <span key={x}>
-              {i + 1}. {x}
-            </span>
-          ))}
-        </div>
       </Block>
+      <OzoneSequence />
+      <WashComparison />
       <Block title="The difference is in the water">
         <p>
           Conventional laundering often relies on heated water and laundry chemicals. Ozone-assisted
@@ -249,6 +242,7 @@ export function EquipmentContent() {
           </External>
         </div>
       </Block>
+      <LoadEstimator />
       <Block title="Common questions">
         <details>
           <summary>Can I still use coins?</summary>
@@ -348,6 +342,7 @@ export function ResidentialContent() {
           medical treatment or a guarantee of chemical-free washing.
         </p>
       </Block>
+      <SavingsCalculator />
       <div className="flex flex-wrap gap-4">
         <Button asChild>
           <Link to="/ozone-news">
@@ -594,8 +589,7 @@ export function ShelterContent() {
           Shelters” guide.
         </p>
       </Block>
-      <ol className="rescue-timeline">
-        {[
+      <RescueStepper steps={[
           {
             title: "Gather and drain",
             copy: "With the owner’s permission, stand discarded bottles upright so remaining detergent drains to the bottom overnight.",
@@ -638,21 +632,8 @@ export function ShelterContent() {
             asset: delivery,
             alt: "Rescued detergent bottles arranged in carrying boxes for shelter delivery",
           },
-        ].map((step, index) => (
-          <li key={step.title}>
-            <div className="rescue-step-copy">
-              <span className="eyebrow">STEP {index + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.copy}</p>
-            </div>
-            <GuidePhoto
-              url={step.asset.url}
-              alt={step.alt}
-              caption="Photograph from Dave Heberle’s detergent rescue guide."
-            />
-          </li>
-        ))}
-      </ol>
+        ]} />
+      <DetergentChecker />
       <Block title="Make the collection easy to understand">
         <GuidePhoto
           url={rescueSign.url}
@@ -769,6 +750,7 @@ export function LocationContent() {
   return (
     <>
       <Block title="Ohzone Laundry">
+        <OpenNow />
         <p>
           {business.street}
           <br />
@@ -778,6 +760,8 @@ export function LocationContent() {
         </p>
         <External href={directionsUrl}>Get directions</External>
       </Block>
+      <LocationMap />
+      <LoadEstimator />
       <div className="two-grid mb-10">
         <Block title="Hours">
           <div className="flex items-center gap-2 text-primary mb-4">
@@ -866,6 +850,9 @@ export function PrivacyContent() {
           The site’s hosting provider may process technical request information needed to deliver
           pages and maintain security. External font requests are sent to Google Fonts. Copying the
           initiative link uses your device’s clipboard only when you press the share button.
+          The interactive location map requests street tiles from OpenStreetMap, which receives
+          technical request information such as your IP address. Calculators and suitability checks
+          run on your device without saving your answers.
         </p>
       </Block>
       <Block title="Policy review">

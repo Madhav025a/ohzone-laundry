@@ -36,3 +36,6 @@ use the editor.
 - Keep this website informational: link to official payment and manufacturer services rather than implementing payments or inventing article downloads.
 - Use an accessible Radix dialog with page and zoom controls for authorized article snapshots so magazine pages remain readable without distributing unsupplied files.
 - Keep detergent suitability categories in a tested guide module and render the same rules in the initiative page to avoid diverging safety guidance.
+- Keep interactive hours, estimate formulas, and detergent checks in browser-safe tested helpers; adjustable examples must not imply measured business performance.
+- Dynamically import Leaflet inside an effect and use attributed OpenStreetMap tiles; browser-only map imports must not enter SSR evaluation.
+- Keep educational comparisons explicitly illustrative and use the same photograph without simulated cleaning changes; no unsupplied efficacy evidence is implied.

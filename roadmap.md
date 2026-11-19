@@ -12,3 +12,7 @@
 - [x] Verify contact links and hours, then save the update.
 - [x] Add the supplied Storm unit photos: two product shots and the wall-mounted installation.
 - [x] Place the residential laundry-room concept image, labeled as illustrative.
+- [x] Add live hours, adjustable laundry planning estimates, and a zoomable location map.
+- [x] Add an illustrative comparison, adjustable savings calculator, and animated ozone sequence.
+- [x] Add the detergent checker, clickable seven-step rescue guide, photo motion, smooth FAQs, and back to top.
+- [x] Verify interactive flows on desktop and mobile and save the update.

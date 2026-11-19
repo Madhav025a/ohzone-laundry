@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, MapPin, Menu, X, Leaf, ChevronDown } from "lucide-react";
+import { ArrowUpRight, MapPin, Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { business } from "@/lib/ohzone";
+import { OpenNow, BackToTop } from "@/components/visit-tools";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Ohzone" },
@@ -32,9 +33,7 @@ export function SiteHeader() {
           <span>
             <MapPin size={12} /> Erie, Pennsylvania · Your neighborhood laundromat
           </span>
-          <span className="topbar-message">
-            <Leaf size={12} /> Greener & cleaner. A fresh new chapter.
-          </span>
+          <div className="topbar-message"><OpenNow /></div>
         </div>
       </div>
       <header className="site-header">
@@ -103,6 +102,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="site-footer">
+      <BackToTop />
       <div className="site-container">
         <div className="footer-grid">
           <div>
