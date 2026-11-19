@@ -3,4 +3,7 @@
 - [x] Verify navigation, mobile layout, content rules, and page metadata.
 - [x] Add local search essentials and save the finished website.
 - [x] Apply the user-confirmed address throughout the visit information.
-- [ ] Replace temporary photographs and add authorized source documents — waiting for supplied assets and permissions.
+- [x] Incorporate the supplied animal-shelter guide, process photographs, and Erie residential document.
+- [x] Display the supplied article snapshots and update its summary — user confirmed display permission.
+- [x] Verify the updated pages and save changes.
+- [ ] Replace facility placeholders — waiting for rebuilt laundromat photographs.

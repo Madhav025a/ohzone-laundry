@@ -34,3 +34,5 @@ use the editor.
 - Keep business facts in a shared browser-safe data module and test numerical and supplier distinctions to prevent inaccurate content.
 - Keep uploaded and downloaded photography in Lovable Assets pointer files; separate illustrative stock photos from actual facility and product photography.
 - Keep this website informational: link to official payment and manufacturer services rather than implementing payments or inventing article downloads.
+- Use an accessible Radix dialog with page and zoom controls for authorized article snapshots so magazine pages remain readable without distributing unsupplied files.
+- Keep detergent suitability categories in a tested guide module and render the same rules in the initiative page to avoid diverging safety guidance.

@@ -17,7 +17,9 @@ import { Button } from "@/components/ui/button";
 import { business, pageHead } from "@/lib/ohzone";
 import heroImage from "@/assets/laundromat-stock.asset.json";
 import laundryImage from "@/assets/laundry-reference.asset.json";
-import dogImage from "@/assets/shelter-dog-reference.asset.json";
+import dogImage from "@/assets/kabuka.asset.json";
+import articlePage from "@/assets/ozone-news-page-20.asset.json";
+import stormPhoto from "@/assets/storm-deluxe.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead(
@@ -284,9 +286,14 @@ function Home() {
           </div>
           <div className="two-grid">
             <article className="product-card">
-              <div className="icon-well">
-                <Droplets />
-              </div>
+              <figure className="home-product-photo">
+                <img
+                  src={stormPhoto.url}
+                  alt="Storm Deluxe mounted above a home washer, from Dave’s supplied document"
+                  loading="lazy"
+                />
+                <figcaption>Residential installation from Dave’s Erie document.</figcaption>
+              </figure>
               <div className="product-label mt-6">AT HOME · WATER ENERGY STORM DELUXE</div>
               <h3>Rethink your home laundry.</h3>
               <p>
@@ -343,11 +350,23 @@ function Home() {
             </Button>
           </div>
           <div className="article-meta">
+            <Link to="/ozone-news" aria-label="Read Dave’s OZONE NEWS article">
+              <img
+                className="home-article-thumbnail"
+                src={articlePage.url}
+                alt="Opening page of Dave Heberle’s OZONE NEWS article"
+                loading="lazy"
+              />
+            </Link>
             <strong>OZONE NEWS</strong>
             <span>Residential Ozone-Assisted Laundering</span>
             <span>By Dave Heberle</span>
             <span>Volume 53 · Number 6 · November 2025</span>
-            <p className="mt-5">A local perspective on a growing technology.</p>
+            <p className="mt-5">
+              Pages 20–21 · © International Ozone Association.
+              <br />
+              Displayed with permission.
+            </p>
           </div>
         </div>
       </section>
@@ -386,11 +405,12 @@ function Home() {
           <figure className="photo-frame">
             <img
               src={dogImage.url}
-              alt="Illustrative stock photograph of a golden retriever, not a participating shelter animal"
+              alt="Kabuka, Dave Heberle’s Anatolian Shepherd, rescued through The ANNA Shelter"
               loading="lazy"
             />
             <figcaption>
-              Illustrative stock photo. Actual initiative photographs to follow.
+              Kabuka, Dave’s Anatolian Shepherd, rescued through The ANNA Shelter in Erie.
+              Photograph from his guide.
             </figcaption>
           </figure>
         </div>

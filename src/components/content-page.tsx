@@ -11,6 +11,18 @@ import {
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { business, directionsUrl } from "@/lib/ohzone";
+import { ArticleReader } from "@/components/article-reader";
+import { classifyRescuedDetergent, rescueGuide, type DetergentCondition } from "@/lib/rescue-guide";
+import kabuka from "@/assets/kabuka.asset.json";
+import stormPhoto from "@/assets/storm-deluxe.asset.json";
+import collection from "@/assets/rescue-collection.asset.json";
+import rescueSign from "@/assets/rescue-sign.asset.json";
+import cut from "@/assets/rescue-cut.asset.json";
+import collect from "@/assets/rescue-collect.asset.json";
+import consolidate from "@/assets/rescue-consolidate.asset.json";
+import bottle from "@/assets/rescue-bottle.asset.json";
+import delivery from "@/assets/rescue-delivery.asset.json";
+import containers from "@/assets/rescue-containers.asset.json";
 export function ContentPage({
   title,
   intro,
@@ -54,6 +66,14 @@ export function Placeholder({ label }: { label: string }) {
       <span>{label}</span>
       <span className="small-note">Actual photograph to be supplied</span>
     </div>
+  );
+}
+function GuidePhoto({ url, alt, caption }: { url: string; alt: string; caption: string }) {
+  return (
+    <figure className="guide-photo">
+      <img src={url} alt={alt} loading="lazy" />
+      <figcaption>{caption}</figcaption>
+    </figure>
   );
 }
 export function External({ href, children }: { href: string; children: ReactNode }) {
@@ -246,7 +266,11 @@ export function ResidentialContent() {
           local adoption.
         </p>
       </Block>
-      <Placeholder label="Residential washing machine and Storm Deluxe unit" />
+      <GuidePhoto
+        url={stormPhoto.url}
+        alt="Water Energy Storm Deluxe unit mounted above a residential washing machine"
+        caption="Actual photograph supplied in Dave’s Erie residential laundering document. This is a home installation, not Ohzone’s Pro-O3 system."
+      />
       <Block title="How a home system connects">
         <p>
           A compact residential ozone unit can connect to a washing machine’s incoming cold-water
@@ -274,6 +298,19 @@ export function ResidentialContent() {
         <External href="https://waterenergy.com/product/storm-deluxe/">
           Explore Storm Deluxe
         </External>
+      </Block>
+      <Block title="A first conversation for the Erie community">
+        <p>
+          Dave’s “Residential Laundering Strategy for the Erie Community—First Contact” introduces a
+          compact Storm Deluxe mounted above a home washer and connected to the cold-water supply.
+          The goal is to make the technology understandable, invite questions, and help households
+          assess whether it suits their laundry needs.
+        </p>
+        <p>
+          For a community connected to Lake Erie, the initiative opens a conversation about heated
+          water, conventional laundry chemicals, and wastewater. Environmental outcomes depend on
+          the equipment and washing practices; no local water-quality improvement is guaranteed.
+        </p>
       </Block>
       <Block title="Possibilities, not guarantees">
         <p>
@@ -361,7 +398,15 @@ export function StormContent() {
           },
         ].map((p) => (
           <article key={p.name} className="product-card">
-            <Placeholder label={`${p.name} product photograph`} />
+            {p.name === "Storm Deluxe" ? (
+              <GuidePhoto
+                url={stormPhoto.url}
+                alt="Storm Deluxe above a home washing machine"
+                caption="Home installation shown in Dave’s supplied Erie document."
+              />
+            ) : (
+              <Placeholder label={`${p.name} product photograph`} />
+            )}
             <span className="product-label">{p.type}</span>
             <h3>{p.name}</h3>
             <p>{p.copy}</p>
@@ -405,14 +450,23 @@ export function NewsContent() {
           outreach is central to introducing the technology to a broader audience.
         </p>
       </Block>
-      <div className="notice">
+      <Block title="Why home ozone hasn’t reached everyone">
         <p>
-          The magazine and article are copyrighted by the International Ozone Association. An
-          authorized article link or preview will be added when supplied and permission is
-          confirmed. Full article text, magazine cover, and page reproductions are not published
-          here.
+          Dave identifies awareness, education, limited promotion, memories of older equipment, and
+          confusion about ozone as barriers to wider residential adoption. He suggests that
+          laundromats can provide a familiar place for people to ask questions and see the
+          technology in context.
         </p>
-      </div>
+      </Block>
+      <Block title="Turning interest into a conversation">
+        <p>
+          The article encourages demonstrations, community outreach, visits to ozone-equipped
+          laundromats, collaboration with advocates, and conversations with manufacturers. Its focus
+          is behavioral as well as technical: how people encounter a new idea and decide to explore
+          it.
+        </p>
+      </Block>
+      <ArticleReader />
       <Block title="Continue the conversation">
         <p>Explore Dave’s residential education initiative for the Erie community.</p>
         <Button asChild>
@@ -449,6 +503,20 @@ export function ShelterContent() {
           Rescuing detergent can reduce waste while helping with a recurring operating expense.
         </p>
       </Block>
+      <div className="shelter-intro-photo">
+        <GuidePhoto
+          url={kabuka.url}
+          alt="Kabuka, Dave Heberle’s Anatolian Shepherd"
+          caption="Kabuka, Dave’s Anatolian Shepherd, rescued from and by The ANNA Shelter in Erie. Photograph from Dave’s guide."
+        />
+      </div>
+      <Block title="Seven years of hands-on learning">
+        <p>
+          Dave’s guide grew out of {rescueGuide.trialYears} years of trials, observations, and
+          practical work in Erie. It shows how a small routine at a cooperating laundromat can give
+          usable detergent a second purpose.
+        </p>
+      </Block>
       <div className="impact-row">
         <div>
           <strong>220</strong>
@@ -463,38 +531,138 @@ export function ShelterContent() {
         Historical result from Dave’s guide: 220 bottles of 10 fluid ounces each, collected in less
         than two months at one laundromat. Not a current cumulative total.
       </p>
+      <Block title="Why a bottle that feels empty may still help">
+        <p>
+          Concentrated liquid detergent can cling to the bottle walls and spout. Once a discarded
+          bottle stands upright, some of that detergent slowly drains to the bottom. The guide
+          collects this usable remainder, subject to shelter approval.
+        </p>
+      </Block>
+      <Block title="What you’ll need">
+        <ul>
+          <li>A cooperating owner, an organizer, and an approved receiving shelter.</li>
+          <li>Clearly distinguished collection containers, a clear pitcher, and a spatula.</li>
+          <li>Suitable cutting tools, handled carefully on a clean work surface.</li>
+          <li>
+            Clean, inspected, leakproof delivery bottles and sturdy open-topped carrying boxes.
+          </li>
+          <li>A clearly worded collection sign and gloves if desired.</li>
+        </ul>
+      </Block>
       <Block title="How the process works">
         <p>
-          This overview follows the supplied revamp brief. The complete guide and actual process
-          photographs will be added when Dave supplies them.
+          Actual photographs and practical steps from Dave’s “Rescuing Laundry Detergent for Animal
+          Shelters” guide.
         </p>
-        <ol>
-          {[
+      </Block>
+      <ol className="rescue-timeline">
+        {[
+          {
+            title: "Gather and drain",
+            copy: "With the owner’s permission, stand discarded bottles upright so remaining detergent drains to the bottom overnight.",
+            asset: collection,
+            alt: "Discarded detergent bottles collected in a recycling bin",
+          },
+          {
+            title: "Cut",
+            copy: "The owner, attendant, or organizer carefully separates bottle bottoms from upper portions. Keep the work surface clean and handle tools cautiously.",
+            asset: cut,
+            alt: "Cut detergent bottle bottoms with collection tools",
+          },
+          {
+            title: "Evaluate",
+            copy: "Exclude dried, tacky, or empty residue. Assess small scrapable amounts carefully. Medium and larger usable amounts may be collected when they meet shelter requirements. Keep watery detergent out of the main shelter collection.",
+            asset: cut,
+            alt: "Bottle bottoms used to evaluate remaining detergent",
+          },
+          {
+            title: "Collect",
+            copy: "Pour or scrape acceptable detergent into the main collection bottle. Keep other products separate; never add bleach or other cleaning chemicals.",
+            asset: collect,
+            alt: "Transferring remaining detergent into a collection bottle",
+          },
+          {
+            title: "Consolidate",
+            copy: "When the main bottle is about three-quarters full, transfer it to a clear pitcher and inspect its consistency again.",
+            asset: consolidate,
+            alt: "Blue rescued detergent being poured into a clear pitcher",
+          },
+          {
+            title: "Bottle",
+            copy: "Transfer approved detergent into clean, inspected reusable bottles. Fill below the neck and securely close each leakproof top. Follow applicable repackaging and labeling requirements.",
+            asset: bottle,
+            alt: "Pouring rescued detergent from a pitcher into small delivery bottles",
+          },
+          {
+            title: "Box and deliver",
+            copy: "Arrange bottles in sturdy carrying boxes and deliver only to the shelter that approved the detergent. Agree on returning empty containers for reuse.",
+            asset: delivery,
+            alt: "Rescued detergent bottles arranged in carrying boxes for shelter delivery",
+          },
+        ].map((step, index) => (
+          <li key={step.title}>
+            <div className="rescue-step-copy">
+              <span className="eyebrow">STEP {index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.copy}</p>
+            </div>
+            <GuidePhoto
+              url={step.asset.url}
+              alt={step.alt}
+              caption="Photograph from Dave Heberle’s detergent rescue guide."
+            />
+          </li>
+        ))}
+      </ol>
+      <Block title="Make the collection easy to understand">
+        <GuidePhoto
+          url={rescueSign.url}
+          alt="Laundry Detergent Rescue collection sign"
+          caption="The actual collection sign from Dave’s guide."
+        />
+        <p>
+          A short, friendly sign helps customers understand the program. Explain that usable
+          detergent remaining in discarded bottles is collected for an approved local shelter.
+        </p>
+      </Block>
+      <Block title="Give containers another purpose">
+        <GuidePhoto
+          url={containers.url}
+          alt="Small reusable detergent bottles with removed manufacturer labels"
+          caption="Reusable delivery containers shown in Dave’s guide."
+        />
+        <p>
+          The guide uses small, leakproof 10-fluid-ounce containers that are often discarded at
+          laundromats. Inspect and clean containers, identify the contents accurately, and check
+          local labeling requirements before reuse.
+        </p>
+        <p>
+          The guide discusses estimated loads per bottle, not a universal dosage. Follow the
+          shelter’s requirements and the washer and detergent instructions for each load.
+        </p>
+      </Block>
+      <Block title="A quick suitability check">
+        <ul>
+          {(
             [
-              "Gather and drain",
-              "With permission, collect discarded detergent bottles and let remaining detergent settle.",
-            ],
-            [
-              "Cut",
-              "Handle cutting tools carefully when separating bottle bottoms from upper portions.",
-            ],
-            [
-              "Evaluate",
-              "Assess the remaining detergent for suitability under the receiving shelter’s requirements.",
-            ],
-            ["Collect", "Transfer acceptable detergent into the collection bottle."],
-            [
-              "Consolidate",
-              "Combine acceptable collected detergent and inspect its consistency. Never add bleach or other cleaning chemicals.",
-            ],
-            ["Bottle", "Use clean, inspected, reusable delivery bottles."],
-            ["Box and deliver", "Deliver to the participating shelter with its prior approval."],
-          ].map(([title, copy]) => (
-            <li key={title}>
-              <strong>{title}.</strong> {copy}
+              ["dried", "Dried or tacky residue"],
+              ["empty", "Nothing available"],
+              ["scrapable", "Small amount that can be scraped"],
+              ["medium", "Medium usable amount"],
+              ["large", "Larger usable amount"],
+              ["watery", "Watery detergent"],
+            ] satisfies [DetergentCondition, string][]
+          ).map(([condition, label]) => (
+            <li key={condition}>
+              <strong>{label}:</strong>{" "}
+              {classifyRescuedDetergent(condition) === "exclude"
+                ? "Keep out of the main shelter collection."
+                : classifyRescuedDetergent(condition) === "evaluate"
+                  ? "Evaluate before collecting."
+                  : "Collect only when accepted by the receiving shelter."}
             </li>
           ))}
-        </ol>
+        </ul>
       </Block>
       <Block title="Safety and suitability come first">
         <div className="notice">

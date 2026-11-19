@@ -5,7 +5,7 @@ export const Route = createFileRoute("/ozone-news")({
   head: () =>
     pageHead(
       "Dave Heberle in OZONE NEWS | Ohzone Laundry",
-      "An original overview of Dave Heberle’s November 2025 OZONE NEWS article about introducing residential ozone-assisted laundering to the masses.",
+      "Read Dave Heberle’s November 2025 OZONE NEWS article, pages 20–21, displayed with permission, about introducing residential ozone-assisted laundering.",
       "/ozone-news",
     ),
   component: Page,
