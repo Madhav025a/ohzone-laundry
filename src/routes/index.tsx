@@ -22,35 +22,38 @@ import dogImage from "@/assets/kabuka-woodland.asset.json";
 import articlePage from "@/assets/ozone-news-page-20.asset.json";
 import stormPhoto from "@/assets/storm-deluxe-product.asset.json";
 import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
-import stormOplInstall from "@/assets/storm-opl-installation.asset.json";
-import homeConcept from "@/assets/home-laundry-concept.asset.json";
+import heroInterior from "@/assets/hero-laundromat-interior.webp.asset.json";
+import heroTowels from "@/assets/hero-fresh-towels.webp.asset.json";
+import heroBubbles from "@/assets/hero-ozone-bubbles.webp.asset.json";
+import heroFolding from "@/assets/hero-folding-corner.webp.asset.json";
+import heroLake from "@/assets/hero-lake-erie.webp.asset.json";
 import { HeroSlider, type HeroSlide } from "@/components/hero-slider";
 
 const heroSlides: HeroSlide[] = [
   {
-    url: heroImage.url,
-    alt: "Illustrative stock photograph of commercial laundry machines, not the Ohzone facility",
-    label: "Temporary stock photo · Ohzone photos coming soon",
+    url: heroInterior.url,
+    alt: "Illustrative photo of a bright modern laundromat interior with a row of front-load washers",
+    label: "Illustrative photo · not the Ohzone facility",
   },
   {
-    url: stormOplInstall.url,
-    alt: "Two Water Energy Storm OPL Deluxe units mounted above a commercial washer in a real installation",
-    label: "Real Storm OPL installation photo",
+    url: heroBubbles.url,
+    alt: "Illustrative photo of oxygen bubbles rising through clear blue water",
+    label: "Illustrative photo · oxygen in water",
   },
   {
-    url: laundryImage.url,
-    alt: "Illustrative stock photograph of freshly folded towels",
-    label: "Illustrative stock photography",
+    url: heroFolding.url,
+    alt: "Illustrative photo of a laundromat folding counter with a basket of clean laundry",
+    label: "Illustrative photo · not the Ohzone facility",
   },
   {
-    url: homeConcept.url,
-    alt: "Illustrative concept image of a home laundry room with a wall-mounted ozone unit",
-    label: "Illustrative concept image · not a real Erie home",
+    url: heroTowels.url,
+    alt: "Illustrative photo of a stack of freshly washed fluffy towels",
+    label: "Illustrative photo",
   },
   {
-    url: dogImage.url,
-    alt: "Kabuka, an Anatolian Shepherd, resting in a woodland setting",
-    label: "Kabuka · shelter rescue ambassador",
+    url: heroLake.url,
+    alt: "Illustrative photo of a calm Great Lakes shoreline at sunrise",
+    label: "Illustrative photo · Lake Erie inspiration",
   },
 ];
 export const Route = createFileRoute("/")({
