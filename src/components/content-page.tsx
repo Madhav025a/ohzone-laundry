@@ -22,7 +22,7 @@ import { classifyRescuedDetergent, rescueGuide, type DetergentCondition } from "
 import kabuka from "@/assets/kabuka-woodland.asset.json";
 import stormPhoto from "@/assets/storm-deluxe.asset.json";
 import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
-import stormDeluxeUnit from "@/assets/storm-deluxe-unit-v2.asset.json";
+import stormDeluxeUnit from "@/assets/storm-deluxe-product.asset.json";
 import stormOplInstallation from "@/assets/storm-opl-installation.asset.json";
 import homeConcept from "@/assets/home-laundry-concept.asset.json";
 import collection from "@/assets/rescue-collection.asset.json";

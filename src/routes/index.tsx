@@ -20,7 +20,7 @@ import heroImage from "@/assets/laundromat-stock.asset.json";
 import laundryImage from "@/assets/laundry-reference.asset.json";
 import dogImage from "@/assets/kabuka-woodland.asset.json";
 import articlePage from "@/assets/ozone-news-page-20.asset.json";
-import stormPhoto from "@/assets/storm-deluxe.asset.json";
+import stormPhoto from "@/assets/storm-deluxe-product.asset.json";
 import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -297,13 +297,13 @@ function Home() {
           </div>
           <div className="two-grid">
             <article className="product-card">
-              <figure className="home-product-photo">
+              <figure className="home-product-photo unit-photo">
                 <img
                   src={stormPhoto.url}
-                  alt="Storm Deluxe mounted above a home washer, from Dave’s supplied document"
+                  alt="Water Energy Storm Deluxe residential ozone laundry unit"
                   loading="lazy"
                 />
-                <figcaption>Residential installation from Dave’s Erie document.</figcaption>
+                <figcaption>Storm Deluxe. Supplied product photo, shown for education only.</figcaption>
               </figure>
               <div className="product-label mt-6">AT HOME · WATER ENERGY STORM DELUXE</div>
               <h3>Rethink your home laundry.</h3>
