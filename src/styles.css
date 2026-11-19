@@ -1117,6 +1117,35 @@ details p {
 .guide-photo.wide-photo img {
   max-height: 640px;
 }
+/* Installation photograph sits beside its explanation instead of spanning the page. */
+.photo-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: center;
+  gap: 38px;
+}
+.photo-side-copy {
+  min-width: 0;
+}
+.photo-side .guide-photo {
+  margin: 0;
+}
+.photo-side .guide-photo img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: cover;
+  background: transparent;
+}
+@media (max-width: 960px) {
+  .photo-side {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .photo-side .guide-photo img {
+    max-width: 330px;
+  }
+}
 
 /* Interactive planning and education, using the site's semantic palette. */
 .open-status { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 12px; line-height: 1.6; }

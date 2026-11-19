@@ -283,11 +283,6 @@ export function ResidentialContent() {
         alt="A bright home laundry room with a front-load washer and dryer and a wall-mounted ozone laundry unit"
         caption="Illustrative concept image of a home laundry room with a wall-mounted ozone unit. Not an Ohzone facility or a real Erie home."
       />
-      <GuidePhoto
-        url={stormPhoto.url}
-        alt="Water Energy Storm Deluxe unit mounted above a residential washing machine"
-        caption="Actual photograph supplied in Dave’s Erie residential laundering document. This is a home installation, not Ohzone’s Pro-O3 system."
-      />
       <Block title="How a home system connects">
         <p>
           A compact residential ozone unit can connect to a washing machine’s incoming cold-water
@@ -323,17 +318,28 @@ export function ResidentialContent() {
         caption="Water Energy Storm Deluxe. Manufacturer product image, shown for education only."
       />
       <Block title="A first conversation for the Erie community">
-        <p>
-          Dave’s “Residential Laundering Strategy for the Erie Community—First Contact” introduces a
-          compact Storm Deluxe mounted above a home washer and connected to the cold-water supply.
-          The goal is to make the technology understandable, invite questions, and help households
-          assess whether it suits their laundry needs.
-        </p>
-        <p>
-          For a community connected to Lake Erie, the initiative opens a conversation about heated
-          water, conventional laundry chemicals, and wastewater. Environmental outcomes depend on
-          the equipment and washing practices; no local water-quality improvement is guaranteed.
-        </p>
+        <div className="photo-side">
+          <div className="photo-side-copy">
+            <p>
+              Dave’s “Residential Laundering Strategy for the Erie Community—First Contact”
+              introduces a compact Storm Deluxe mounted above a home washer and connected to the
+              cold-water supply. The goal is to make the technology understandable, invite
+              questions, and help households assess whether it suits their laundry needs.
+            </p>
+            <p>
+              For a community connected to Lake Erie, the initiative opens a conversation about
+              heated water, conventional laundry chemicals, and wastewater. Environmental outcomes
+              depend on the equipment and washing practices; no local water-quality improvement is
+              guaranteed.
+            </p>
+          </div>
+          <GuidePhoto
+            className="side-photo"
+            url={stormPhoto.url}
+            alt="Water Energy Storm Deluxe unit mounted above a residential washing machine"
+            caption="Actual photograph supplied in Dave’s Erie residential laundering document. This is a home installation, not Ohzone’s Pro-O3 system."
+          />
+        </div>
       </Block>
       <Block title="Possibilities, not guarantees">
         <p>
