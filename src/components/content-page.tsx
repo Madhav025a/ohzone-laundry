@@ -321,10 +321,6 @@ export function ResidentialContent() {
               application, ozone-assisted washing can reduce hot-water demand and conventional
               chemical use while supporting odor management and fabric care.
             </p>
-            <p>
-              Installation requirements and compatibility must be checked with the manufacturer
-              and a qualified installer before any purchase.
-            </p>
             <External href="https://waterenergy.com/product/storm-deluxe/">
               Explore Storm Deluxe
             </External>
