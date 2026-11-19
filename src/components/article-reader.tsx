@@ -96,6 +96,34 @@ export function ArticleReader() {
               alt={`OZONE NEWS article printed page ${20 + page}`}
             />
           </div>
+          <div className="reader-pagenav">
+            <Button
+              variant="outline"
+              disabled={page === 0}
+              onClick={() => setPage(page - 1)}
+            >
+              <ArrowLeft /> Page 20
+            </Button>
+            <div className="reader-dots">
+              {pages.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  className={i === page ? "reader-dot reader-dot-active" : "reader-dot"}
+                  aria-label={`Go to printed page ${20 + i}`}
+                  aria-current={i === page ? "page" : undefined}
+                  onClick={() => setPage(i)}
+                />
+              ))}
+            </div>
+            <Button
+              variant="outline"
+              disabled={page === 1}
+              onClick={() => setPage(page + 1)}
+            >
+              Page 21 <ArrowRight />
+            </Button>
+          </div>
           <p className="reader-attribution">
             © International Ozone Association · November 2025 · Displayed with permission.
           </p>

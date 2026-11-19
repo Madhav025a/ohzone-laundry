@@ -1076,6 +1076,29 @@ details p {
   width: 1200px;
   max-width: none;
 }
+.reader-pagenav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 12px 16px 4px;
+}
+.reader-dots {
+  display: flex;
+  gap: 8px;
+}
+.reader-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--primary);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.reader-dot-active {
+  background: var(--primary);
+}
 .reader-attribution {
   font-size: 10px;
   text-align: center;
