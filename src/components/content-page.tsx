@@ -327,10 +327,22 @@ export function ResidentialContent() {
               questions, and help households assess whether it suits their laundry needs.
             </p>
             <p>
+              The setup is deliberately simple. The unit draws on oxygen in the surrounding air,
+              converts some of it into ozone (O₃), and introduces that ozone into the water before
+              it enters the washer. Because it connects to the cold-water supply, households can
+              explore ozone-assisted washing without relying on heated water for every load.
+            </p>
+            <p>
               For a community connected to Lake Erie, the initiative opens a conversation about
               heated water, conventional laundry chemicals, and wastewater. Environmental outcomes
               depend on the equipment and washing practices; no local water-quality improvement is
               guaranteed.
+            </p>
+            <p>
+              The document is a starting point rather than a sales pitch. Installation requirements
+              and compatibility must be checked with the manufacturer and a qualified installer,
+              and Dave welcomes questions from households curious about whether a residential
+              ozone unit fits their home.
             </p>
           </div>
           <GuidePhoto
