@@ -242,7 +242,6 @@ export function EquipmentContent() {
           </External>
         </div>
       </Block>
-      <LoadEstimator />
       <Block title="Common questions">
         <details>
           <summary>Can I still use coins?</summary>
