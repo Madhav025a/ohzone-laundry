@@ -19,7 +19,7 @@ import { LocationMap } from "@/components/location-map";
 import { OzoneSequence, WashComparison, SavingsCalculator } from "@/components/ozone-tools";
 import { RescueStepper, DetergentChecker } from "@/components/community-tools";
 import { classifyRescuedDetergent, rescueGuide, type DetergentCondition } from "@/lib/rescue-guide";
-import kabuka from "@/assets/kabuka.asset.json";
+import kabuka from "@/assets/kabuka-woodland.asset.json";
 import stormPhoto from "@/assets/storm-deluxe.asset.json";
 import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
 import stormDeluxeUnit from "@/assets/storm-deluxe-unit-v2.asset.json";
@@ -539,9 +539,10 @@ export function ShelterContent() {
       </Block>
       <div className="shelter-intro-photo">
         <GuidePhoto
+          className="kabuka-photo"
           url={kabuka.url}
           alt="Kabuka, Dave Heberle’s Anatolian Shepherd"
-          caption="Kabuka, Dave’s Anatolian Shepherd, rescued from and by The ANNA Shelter in Erie. Photograph from Dave’s guide."
+          caption="Kabuka, Dave’s Anatolian Shepherd, rescued from and by The ANNA Shelter in Erie. Original photo from Dave’s guide; woodland background extended with AI."
         />
       </div>
       <Block title="Seven years of hands-on learning">

@@ -18,7 +18,7 @@ import { OpenNow } from "@/components/visit-tools";
 import { business, pageHead } from "@/lib/ohzone";
 import heroImage from "@/assets/laundromat-stock.asset.json";
 import laundryImage from "@/assets/laundry-reference.asset.json";
-import dogImage from "@/assets/kabuka.asset.json";
+import dogImage from "@/assets/kabuka-woodland.asset.json";
 import articlePage from "@/assets/ozone-news-page-20.asset.json";
 import stormPhoto from "@/assets/storm-deluxe.asset.json";
 import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
@@ -420,7 +420,7 @@ function Home() {
               Meet the detergent rescue initiative <ArrowRight size={16} />
             </Link>
           </div>
-          <figure className="photo-frame photo-contain">
+          <figure className="photo-frame kabuka-photo">
             <img
               src={dogImage.url}
               alt="Kabuka, Dave Heberle’s Anatolian Shepherd, rescued through The ANNA Shelter"
@@ -428,7 +428,7 @@ function Home() {
             />
             <figcaption>
               Kabuka, Dave’s Anatolian Shepherd, rescued through The ANNA Shelter in Erie.
-              Photograph from his guide.
+              Original photo from his guide; woodland background extended with AI.
             </figcaption>
           </figure>
         </div>

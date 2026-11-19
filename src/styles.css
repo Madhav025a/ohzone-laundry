@@ -936,8 +936,18 @@ details p {
   margin-top: 8px;
 }
 .shelter-intro-photo {
-  max-width: 440px;
+  max-width: 100%;
   margin: 0 auto 40px;
+}
+.photo-frame.kabuka-photo img,
+.guide-photo.kabuka-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 0;
+  padding: 0;
 }
 .rescue-timeline {
   list-style: none;
@@ -1153,7 +1163,7 @@ details p {
 .back-to-top { position: fixed; right: 22px; bottom: 22px; z-index: 45; box-shadow: var(--shadow-soft); }
 .photo-frame img, .guide-photo img, .home-product-photo img { transition: transform .45s ease; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .photo-frame:not(.photo-contain):hover img, .guide-photo:hover img, .home-product-photo:hover img { transform: scale(1.015); }
+  .photo-frame:not(.photo-contain):not(.kabuka-photo):hover img, .guide-photo:not(.kabuka-photo):hover img, .home-product-photo:hover img { transform: scale(1.015); }
 }
 details::details-content { interpolate-size: allow-keywords; height: 0; overflow: hidden; transition: height .3s ease, content-visibility .3s allow-discrete; }
 details[open]::details-content { height: auto; }
