@@ -22,6 +22,37 @@ import dogImage from "@/assets/kabuka-woodland.asset.json";
 import articlePage from "@/assets/ozone-news-page-20.asset.json";
 import stormPhoto from "@/assets/storm-deluxe-product.asset.json";
 import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
+import stormOplInstall from "@/assets/storm-opl-installation.asset.json";
+import homeConcept from "@/assets/home-laundry-concept.asset.json";
+import { HeroSlider, type HeroSlide } from "@/components/hero-slider";
+
+const heroSlides: HeroSlide[] = [
+  {
+    url: heroImage.url,
+    alt: "Illustrative stock photograph of commercial laundry machines, not the Ohzone facility",
+    label: "Temporary stock photo · Ohzone photos coming soon",
+  },
+  {
+    url: stormOplInstall.url,
+    alt: "Two Water Energy Storm OPL Deluxe units mounted above a commercial washer in a real installation",
+    label: "Real Storm OPL installation photo",
+  },
+  {
+    url: laundryImage.url,
+    alt: "Illustrative stock photograph of freshly folded towels",
+    label: "Illustrative stock photography",
+  },
+  {
+    url: homeConcept.url,
+    alt: "Illustrative concept image of a home laundry room with a wall-mounted ozone unit",
+    label: "Illustrative concept image · not a real Erie home",
+  },
+  {
+    url: dogImage.url,
+    alt: "Kabuka, an Anatolian Shepherd, resting in a woodland setting",
+    label: "Kabuka · shelter rescue ambassador",
+  },
+];
 export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead(
@@ -63,12 +94,7 @@ function Home() {
   return (
     <main>
       <section className="hero">
-        <img
-          className="hero-photo"
-          src={heroImage.url}
-          alt="Illustrative stock photograph of commercial laundry machines, not the Ohzone facility"
-          fetchPriority="high"
-        />
+        <HeroSlider slides={heroSlides} />
         <div className="site-container hero-content">
           <div className="eyebrow">
             <span className="h-px w-7 bg-aqua" /> A FRESH NEW CHAPTER IN ERIE, PENNSYLVANIA
@@ -101,7 +127,6 @@ function Home() {
             <span className="mx-2">·</span> Ozone coming soon
           </div>
         </div>
-        <span className="stock-label">Temporary stock photo · New Ohzone photos coming soon</span>
       </section>
       <section className="promise-strip">
         <div className="site-container promise-grid">
