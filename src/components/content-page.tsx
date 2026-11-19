@@ -1,0 +1,635 @@
+import { Link } from "@tanstack/react-router";
+import {
+  ChevronRight,
+  Image as ImageIcon,
+  ArrowUpRight,
+  ArrowRight,
+  Mail,
+  Copy,
+  Check,
+} from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { business, directionsUrl } from "@/lib/ohzone";
+export function ContentPage({
+  title,
+  intro,
+  children,
+}: {
+  title: string;
+  intro: string;
+  children: ReactNode;
+}) {
+  return (
+    <main>
+      <section className="page-heading">
+        <div className="site-container">
+          <div className="breadcrumb">
+            <Link to="/">Home</Link>
+            <ChevronRight size={12} />
+            <span>{title}</span>
+          </div>
+          <h1>{title}</h1>
+          <p>{intro}</p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="site-container content-stack">{children}</div>
+      </section>
+    </main>
+  );
+}
+export function Block({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="content-block">
+      <h2>{title}</h2>
+      {children}
+    </section>
+  );
+}
+export function Placeholder({ label }: { label: string }) {
+  return (
+    <div className="placeholder-photo">
+      <ImageIcon size={30} />
+      <span>{label}</span>
+      <span className="small-note">Actual photograph to be supplied</span>
+    </div>
+  );
+}
+export function External({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Button asChild variant="outline">
+      <a href={href} target="_blank" rel="noreferrer">
+        {children}
+        <ArrowUpRight />
+      </a>
+    </Button>
+  );
+}
+export function AboutContent() {
+  return (
+    <>
+      <Placeholder label="The rebuilt Ohzone Laundry" />
+      <Block title="A modern laundromat. A local story.">
+        <p>
+          Ohzone Laundry is a self-service laundromat in Erie, Pennsylvania, bringing together
+          modern laundry equipment and ozone-assisted washing technology.
+        </p>
+        <p>
+          After the original facility was destroyed by fire, owner Dave Heberle rebuilt the
+          laundromat with new Dexter X-Series washers and dryers, coin and DexterPay payment
+          options, and a new ozone laundry system from Pro-O3.
+        </p>
+      </Block>
+      <Block title="More than a place to wash">
+        <p>
+          Dave’s commitment extends beyond laundry day: educating the Erie community about
+          residential ozone-assisted laundering and helping local animal shelters through detergent
+          rescuing.
+        </p>
+        <ul>
+          <li>A modern self-service laundry experience.</li>
+          <li>Practical education about ozone-assisted laundering.</li>
+          <li>Community involvement and animal-shelter support.</li>
+        </ul>
+      </Block>
+      <Button asChild>
+        <Link to="/location">
+          Plan your visit <ArrowRight />
+        </Link>
+      </Button>
+    </>
+  );
+}
+export function OzoneContent() {
+  return (
+    <>
+      <Block title="What is ozone?">
+        <p>
+          Ozone is a form of oxygen made up of three oxygen atoms (O₃). In ozone-assisted
+          laundering, a system generates ozone from oxygen and introduces it into water. That
+          ozonated water is then used in the washing process.
+        </p>
+        <div className="process">
+          {[
+            "Oxygen in air",
+            "Ozone generation",
+            "Ozone into water",
+            "Washing machine",
+            "Laundry cycle",
+          ].map((x, i) => (
+            <span key={x}>
+              {i + 1}. {x}
+            </span>
+          ))}
+        </div>
+      </Block>
+      <Block title="The difference is in the water">
+        <p>
+          Conventional laundering often relies on heated water and laundry chemicals. Ozone-assisted
+          programs can reduce reliance on these inputs, depending on the system, fabric, soil level,
+          and wash program.
+        </p>
+      </Block>
+      <Block title="Cold water, chemicals, and fabric care">
+        <p>
+          Reducing hot-water demand can lower the energy required for washing. Reduced reliance on
+          harsh chemicals and hot water can also support fabric care and linen longevity. Ozone
+          helps address odor-causing contaminants during the wash.
+        </p>
+        <div className="notice">
+          <p>
+            Ozone is not a promise of chemical-free washing or universal pathogen elimination.
+            Results depend on the application and wash program. Always follow machine, system,
+            detergent, and fabric-care instructions.
+          </p>
+        </div>
+      </Block>
+      <Block title="Our current system: Pro-O3">
+        <p>
+          The rebuilt Ohzone Laundry uses a new Pro-O3 ozone laundry system. Pro-O3 develops systems
+          for vended laundromats and commercial on-premise operations. We do not claim a specific
+          installed model or certification without confirmation.
+        </p>
+        <External href="https://pro-o3.com/">Explore Pro-O3</External>
+      </Block>
+      <Block title="At home and at work">
+        <p>
+          Ozone-assisted laundering also has residential and commercial applications. Water Energy’s
+          Storm systems are separate product offerings, not the equipment installed at Ohzone.
+        </p>
+        <div className="flex flex-wrap gap-5">
+          <Link className="text-link" to="/residential-ozone">
+            Residential ozone <ArrowRight size={16} />
+          </Link>
+          <Link className="text-link" to="/commercial-ozone">
+            Commercial ozone <ArrowRight size={16} />
+          </Link>
+        </div>
+      </Block>
+    </>
+  );
+}
+export function EquipmentContent() {
+  return (
+    <>
+      <Placeholder label="Ohzone’s new Dexter X-Series equipment" />
+      <Block title="New Dexter X-Series washers and dryers">
+        <p>
+          New Dexter X-Series washers bring modern controls and customizable cycle options to our
+          rebuilt laundromat. Modern Dexter dryers complete the upgraded equipment experience.
+        </p>
+        <p>
+          Machine capacities, cycle pricing, and installed configuration will be shared once
+          confirmed.
+        </p>
+      </Block>
+      <Block title="Pay your way with DexterPay">
+        <p>
+          Traditional coins remain available. Prefer your phone? DexterPay provides mobile payment
+          and lets you track the progress of your laundry.
+        </p>
+        <ol>
+          <li>Download the official DexterPay app and follow its account setup instructions.</li>
+          <li>
+            Use the laundromat’s posted location information to select the correct location and
+            machine.
+          </li>
+          <li>
+            Select your supported cycle and follow the app and machine instructions to pay and
+            start.
+          </li>
+          <li>Track your load’s progress in the app.</li>
+        </ol>
+        <p>
+          Supported payment options and machine features depend on the installed configuration.
+          Check the app and on-site instructions.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <External href="https://www.dexterpay.com/">Official DexterPay app information</External>
+          <External href="https://www.dexter.com/vended-laundry/dexterpay/">
+            Dexter’s payment guide
+          </External>
+        </div>
+      </Block>
+      <Block title="Common questions">
+        <details>
+          <summary>Can I still use coins?</summary>
+          <p>Yes. Traditional coin payment remains available alongside DexterPay.</p>
+        </details>
+        <details>
+          <summary>Is DexterLive the payment app?</summary>
+          <p>
+            No. DexterPay is the customer payment app. DexterLive belongs to Dexter’s equipment
+            management and programming ecosystem.
+          </p>
+        </details>
+        <details>
+          <summary>Where can I find the latest app instructions?</summary>
+          <p>
+            Visit the official DexterPay website using the link above. Follow the posted
+            instructions at the laundromat for location and machine selection.
+          </p>
+        </details>
+      </Block>
+    </>
+  );
+}
+export function ResidentialContent() {
+  return (
+    <>
+      <Block title="Bringing a new laundry technology to Erie">
+        <p>
+          Dave Heberle wants more Erie households to understand residential ozone-assisted
+          laundering. Through education and local outreach, the initiative introduces the
+          possibilities of using ozone with home washing machines; it is not a claim of widespread
+          local adoption.
+        </p>
+      </Block>
+      <Placeholder label="Residential washing machine and Storm Deluxe unit" />
+      <Block title="How a home system connects">
+        <p>
+          A compact residential ozone unit can connect to a washing machine’s incoming cold-water
+          supply. It generates ozone from oxygen in the air and introduces it into the water before
+          the water reaches the washer.
+        </p>
+        <div className="process">
+          <span>Cold-water supply</span>
+          <ArrowRight size={18} />
+          <span>Residential ozone unit</span>
+          <ArrowRight size={18} />
+          <span>Home washing machine</span>
+        </div>
+        <p>
+          Installation requirements and compatibility must be checked with the manufacturer and a
+          qualified installer.
+        </p>
+      </Block>
+      <Block title="Meet the Storm Deluxe">
+        <p>
+          Water Energy’s Storm Deluxe is a compact residential ozone laundry unit designed to
+          connect to the cold-water supply. It is a Water Energy product, not Ohzone’s installed
+          Pro-O3 system.
+        </p>
+        <External href="https://waterenergy.com/product/storm-deluxe/">
+          Explore Storm Deluxe
+        </External>
+      </Block>
+      <Block title="Possibilities, not guarantees">
+        <p>
+          Depending on the application, ozone-assisted washing can reduce hot-water demand and
+          conventional chemical use while supporting odor management and fabric care. It is not a
+          medical treatment or a guarantee of chemical-free washing.
+        </p>
+      </Block>
+      <div className="flex flex-wrap gap-4">
+        <Button asChild>
+          <Link to="/ozone-news">
+            Explore Dave’s article <ArrowRight />
+          </Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link to="/storm-systems">Compare Storm systems</Link>
+        </Button>
+      </div>
+    </>
+  );
+}
+export function CommercialContent() {
+  return (
+    <>
+      <Block title="Ozone technology for larger laundry operations">
+        <p>
+          Commercial ozone systems are designed for larger laundry environments where consistent
+          processes, linen care, and operating efficiency are important, including hospitality and
+          other on-premise laundry operations.
+        </p>
+        <p>
+          Potential reductions in heated water and conventional laundry chemicals depend on the
+          system, wash program, water conditions, and laundry requirements. Facilities must validate
+          their own sanitation and regulatory requirements.
+        </p>
+      </Block>
+      <Placeholder label="Commercial ozone laundry equipment" />
+      <Block title="Water Energy’s Storm OPL Deluxe">
+        <p>
+          The Storm OPL Deluxe is a Water Energy product intended for commercial washer
+          applications. Consult Water Energy for capacity compatibility, installation requirements,
+          and current product specifications.
+        </p>
+        <p>
+          This is a separate product offering for education. It is not represented as installed at
+          Ohzone, and no sales partnership or endorsement arrangement is implied.
+        </p>
+        <External href="https://waterenergy.com/product/storm-opl-deluxe/">
+          Explore Storm OPL Deluxe
+        </External>
+      </Block>
+      <Block title="The technology at Ohzone">
+        <p>
+          Our rebuilt vended laundromat uses a new Pro-O3 system. Pro-O3 also develops ozone systems
+          for commercial on-premise laundry.
+        </p>
+        <External href="https://pro-o3.com/">Visit Pro-O3</External>
+      </Block>
+    </>
+  );
+}
+export function StormContent() {
+  return (
+    <>
+      <Block title="Ozone laundering for homes and businesses">
+        <p>
+          Water Energy’s Storm systems introduce ozone into wash water for residential and
+          commercial applications. These products are separate from Ohzone’s installed Pro-O3
+          system.
+        </p>
+      </Block>
+      <div className="two-grid mb-8">
+        {[
+          {
+            name: "Storm Deluxe",
+            type: "Residential ozone laundry",
+            url: "https://waterenergy.com/product/storm-deluxe/",
+            copy: "A compact ozone laundry unit designed for home washing machines, connecting to the cold-water supply.",
+          },
+          {
+            name: "Storm OPL Deluxe",
+            type: "Commercial / on-premise laundry",
+            url: "https://waterenergy.com/product/storm-opl-deluxe/",
+            copy: "Designed for larger commercial washer applications and on-premise laundry environments.",
+          },
+        ].map((p) => (
+          <article key={p.name} className="product-card">
+            <Placeholder label={`${p.name} product photograph`} />
+            <span className="product-label">{p.type}</span>
+            <h3>{p.name}</h3>
+            <p>{p.copy}</p>
+            <p>
+              Consult Water Energy for current compatibility, operating indicators, installation
+              details, and specifications.
+            </p>
+            <External href={p.url}>Explore {p.name}</External>
+          </article>
+        ))}
+      </div>
+      <Block title="A resource, not a sales promise">
+        <p>
+          Ohzone does not manufacture these units. No product price, availability, guarantee, or
+          sales relationship is claimed. Discuss the exact application and installation with Water
+          Energy.
+        </p>
+        <External href="https://waterenergy.com/">Visit Water Energy</External>
+      </Block>
+    </>
+  );
+}
+export function NewsContent() {
+  return (
+    <>
+      <Block title="Residential Ozone-Assisted Laundering">
+        <p>
+          <strong>By Dave Heberle · OZONE NEWS · Volume 53, Number 6 · November 2025</strong>
+        </p>
+        <p>
+          Dave explores how ozone-assisted laundering is evolving beyond commercial and
+          institutional facilities and entering residential laundry. His article considers the
+          technology’s development, compact home units, barriers to wider adoption, and how
+          laundromats can introduce the concept to more households.
+        </p>
+      </Block>
+      <Block title="A local perspective on a wider conversation">
+        <p>
+          The article examines how laundering has evolved, the adoption of ozone in commercial and
+          institutional operations, and the emerging role of residential ozone systems. Community
+          outreach is central to introducing the technology to a broader audience.
+        </p>
+      </Block>
+      <div className="notice">
+        <p>
+          The magazine and article are copyrighted by the International Ozone Association. An
+          authorized article link or preview will be added when supplied and permission is
+          confirmed. Full article text, magazine cover, and page reproductions are not published
+          here.
+        </p>
+      </div>
+      <Block title="Continue the conversation">
+        <p>Explore Dave’s residential education initiative for the Erie community.</p>
+        <Button asChild>
+          <Link to="/residential-ozone">
+            Ozone laundering in Erie <ArrowRight />
+          </Link>
+        </Button>
+      </Block>
+    </>
+  );
+}
+export function ShelterContent() {
+  const [copied, setCopied] = useState(false);
+  const [shareError, setShareError] = useState(false);
+  async function share() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setShareError(false);
+    } catch {
+      setShareError(true);
+    }
+  }
+  return (
+    <>
+      <Block title="A volunteer, no-cost community method by Dave Heberle">
+        <p>
+          Laundromat customers often discard bottles that still contain usable detergent. With owner
+          and shelter approval, volunteers can collect acceptable detergent, prepare it for reuse,
+          and deliver it to animal shelters at no charge.
+        </p>
+        <p>
+          Shelters regularly wash bedding, blankets, towels, cloths, and other washable items.
+          Rescuing detergent can reduce waste while helping with a recurring operating expense.
+        </p>
+      </Block>
+      <div className="impact-row">
+        <div>
+          <strong>220</strong>
+          <span>Bottles delivered</span>
+        </div>
+        <div>
+          <strong>1,050</strong>
+          <span>Up to laundry loads</span>
+        </div>
+      </div>
+      <p className="small-note mb-8">
+        Historical result from Dave’s guide: 220 bottles of 10 fluid ounces each, collected in less
+        than two months at one laundromat. Not a current cumulative total.
+      </p>
+      <Block title="How the process works">
+        <p>
+          This overview follows the supplied revamp brief. The complete guide and actual process
+          photographs will be added when Dave supplies them.
+        </p>
+        <ol>
+          {[
+            [
+              "Gather and drain",
+              "With permission, collect discarded detergent bottles and let remaining detergent settle.",
+            ],
+            [
+              "Cut",
+              "Handle cutting tools carefully when separating bottle bottoms from upper portions.",
+            ],
+            [
+              "Evaluate",
+              "Assess the remaining detergent for suitability under the receiving shelter’s requirements.",
+            ],
+            ["Collect", "Transfer acceptable detergent into the collection bottle."],
+            [
+              "Consolidate",
+              "Combine acceptable collected detergent and inspect its consistency. Never add bleach or other cleaning chemicals.",
+            ],
+            ["Bottle", "Use clean, inspected, reusable delivery bottles."],
+            ["Box and deliver", "Deliver to the participating shelter with its prior approval."],
+          ].map(([title, copy]) => (
+            <li key={title}>
+              <strong>{title}.</strong> {copy}
+            </li>
+          ))}
+        </ol>
+      </Block>
+      <Block title="Safety and suitability come first">
+        <div className="notice">
+          <p>
+            <strong>Never mix detergent with bleach or other cleaning chemicals.</strong> Not every
+            shelter accepts rescued detergent. Some require only dye-free or fragrance-free
+            products.
+          </p>
+        </div>
+        <ul>
+          <li>Obtain permission from the laundromat owner and receiving shelter.</li>
+          <li>Confirm the shelter’s detergent requirements before collecting or delivering.</li>
+          <li>Make sure staff understand and approve the process.</li>
+          <li>Use clean surfaces, clean containers, and careful handling of cutting tools.</li>
+          <li>
+            Check local rules for collecting, repackaging, labeling, and donating cleaning products.
+          </li>
+        </ul>
+      </Block>
+      <Block title="A small team can make a difference">
+        <ul>
+          <li>
+            <strong>Owners and attendants:</strong> approve collection and help set aside suitable
+            bottles.
+          </li>
+          <li>
+            <strong>Volunteers:</strong> coordinate preparation and delivery.
+          </li>
+          <li>
+            <strong>Shelters:</strong> specify their requirements and agree on container reuse where
+            appropriate.
+          </li>
+        </ul>
+      </Block>
+      <Block title="Start in your community">
+        <ol>
+          <li>Find one cooperating laundromat and one interested shelter.</li>
+          <li>Get approval from both and confirm detergent restrictions.</li>
+          <li>Explain the process to staff and display a clear collection sign.</li>
+          <li>Start small and track collection and delivery results.</li>
+        </ol>
+      </Block>
+      <Block title="Help bring detergent rescuing to your community">
+        <p>
+          Whether you operate a laundromat, volunteer with a shelter, or care about reducing waste,
+          contact Dave to discuss the initiative.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild>
+            <a href={`mailto:${business.initiativeEmail}`}>
+              <Mail /> Contact Dave
+            </a>
+          </Button>
+          <Button variant="outline" onClick={share}>
+            {copied ? <Check /> : <Copy />}
+            {copied ? "Link copied" : "Share this initiative"}
+          </Button>
+        </div>
+        {shareError && <p role="status">Copy this page’s address from your browser to share it.</p>}
+      </Block>
+    </>
+  );
+}
+export function LocationContent() {
+  return (
+    <>
+      <Block title="Ohzone Laundry">
+        <p>
+          {business.street}
+          <br />
+          Erie, PA {business.postalCode}
+          <br />
+          United States
+        </p>
+        <External href={directionsUrl}>Get directions</External>
+      </Block>
+      <Placeholder label="Exterior of the rebuilt Ohzone Laundry" />
+      <Block title="Before your visit">
+        <p>
+          The address above is confirmed for the rebuilt Ohzone Laundry. Current hours, phone
+          number, and preferred general-contact email will be added once confirmed.
+        </p>
+        <p>
+          Ohzone is a self-service laundromat with new Dexter X-Series washers and dryers. Bring
+          traditional coins or use the DexterPay mobile app.
+        </p>
+        <Button asChild variant="outline">
+          <Link to="/equipment">
+            Equipment & payment information <ArrowRight />
+          </Link>
+        </Button>
+      </Block>
+      <Block title="Questions about the community initiative?">
+        <p>
+          For the animal-shelter detergent rescue initiative, contact Dave at{" "}
+          <a className="text-primary underline" href={`mailto:${business.initiativeEmail}`}>
+            {business.initiativeEmail}
+          </a>
+          .
+        </p>
+      </Block>
+    </>
+  );
+}
+export function PrivacyContent() {
+  return (
+    <>
+      <Block title="About this website">
+        <p>
+          This website provides information about Ohzone Laundry, ozone-assisted laundering, and
+          community initiatives. It does not offer customer accounts, online payment processing, or
+          a donation portal.
+        </p>
+      </Block>
+      <Block title="External resources">
+        <p>
+          Links to maps, equipment manufacturers, DexterPay, and other resources open services with
+          their own privacy policies. If you contact Dave by email, your email service sends your
+          message and contact details to him.
+        </p>
+      </Block>
+      <Block title="Technical services">
+        <p>
+          The site’s hosting provider may process technical request information needed to deliver
+          pages and maintain security. External font requests are sent to Google Fonts. Copying the
+          initiative link uses your device’s clipboard only when you press the share button.
+        </p>
+      </Block>
+      <Block title="Policy review">
+        <p>
+          This notice describes the current informational website. Ohzone should review and approve
+          the final privacy policy before publication, especially if analytics, forms, or other
+          services are added.
+        </p>
+      </Block>
+    </>
+  );
+}

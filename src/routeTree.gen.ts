@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AnimalShelterInitiativeRouteImport } from './routes/animal-shelter-initiative'
+import { Route as CommercialOzoneRouteImport } from './routes/commercial-ozone'
+import { Route as EquipmentRouteImport } from './routes/equipment'
+import { Route as LocationRouteImport } from './routes/location'
+import { Route as OzoneNewsRouteImport } from './routes/ozone-news'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResidentialOzoneRouteImport } from './routes/residential-ozone'
+import { Route as StormSystemsRouteImport } from './routes/storm-systems'
+import { Route as WhyOzoneRouteImport } from './routes/why-ozone'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnimalShelterInitiativeRoute = AnimalShelterInitiativeRouteImport.update({
+  id: '/animal-shelter-initiative',
+  path: '/animal-shelter-initiative',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommercialOzoneRoute = CommercialOzoneRouteImport.update({
+  id: '/commercial-ozone',
+  path: '/commercial-ozone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EquipmentRoute = EquipmentRouteImport.update({
+  id: '/equipment',
+  path: '/equipment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationRoute = LocationRouteImport.update({
+  id: '/location',
+  path: '/location',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OzoneNewsRoute = OzoneNewsRouteImport.update({
+  id: '/ozone-news',
+  path: '/ozone-news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResidentialOzoneRoute = ResidentialOzoneRouteImport.update({
+  id: '/residential-ozone',
+  path: '/residential-ozone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StormSystemsRoute = StormSystemsRouteImport.update({
+  id: '/storm-systems',
+  path: '/storm-systems',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhyOzoneRoute = WhyOzoneRouteImport.update({
+  id: '/why-ozone',
+  path: '/why-ozone',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/animal-shelter-initiative': typeof AnimalShelterInitiativeRoute
+  '/commercial-ozone': typeof CommercialOzoneRoute
+  '/equipment': typeof EquipmentRoute
+  '/location': typeof LocationRoute
+  '/ozone-news': typeof OzoneNewsRoute
+  '/privacy': typeof PrivacyRoute
+  '/residential-ozone': typeof ResidentialOzoneRoute
+  '/storm-systems': typeof StormSystemsRoute
+  '/why-ozone': typeof WhyOzoneRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/animal-shelter-initiative': typeof AnimalShelterInitiativeRoute
+  '/commercial-ozone': typeof CommercialOzoneRoute
+  '/equipment': typeof EquipmentRoute
+  '/location': typeof LocationRoute
+  '/ozone-news': typeof OzoneNewsRoute
+  '/privacy': typeof PrivacyRoute
+  '/residential-ozone': typeof ResidentialOzoneRoute
+  '/storm-systems': typeof StormSystemsRoute
+  '/why-ozone': typeof WhyOzoneRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/animal-shelter-initiative': typeof AnimalShelterInitiativeRoute
+  '/commercial-ozone': typeof CommercialOzoneRoute
+  '/equipment': typeof EquipmentRoute
+  '/location': typeof LocationRoute
+  '/ozone-news': typeof OzoneNewsRoute
+  '/privacy': typeof PrivacyRoute
+  '/residential-ozone': typeof ResidentialOzoneRoute
+  '/storm-systems': typeof StormSystemsRoute
+  '/why-ozone': typeof WhyOzoneRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/animal-shelter-initiative'
+    | '/commercial-ozone'
+    | '/equipment'
+    | '/location'
+    | '/ozone-news'
+    | '/privacy'
+    | '/residential-ozone'
+    | '/storm-systems'
+    | '/why-ozone'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/animal-shelter-initiative'
+    | '/commercial-ozone'
+    | '/equipment'
+    | '/location'
+    | '/ozone-news'
+    | '/privacy'
+    | '/residential-ozone'
+    | '/storm-systems'
+    | '/why-ozone'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/animal-shelter-initiative'
+    | '/commercial-ozone'
+    | '/equipment'
+    | '/location'
+    | '/ozone-news'
+    | '/privacy'
+    | '/residential-ozone'
+    | '/storm-systems'
+    | '/why-ozone'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AnimalShelterInitiativeRoute: typeof AnimalShelterInitiativeRoute
+  CommercialOzoneRoute: typeof CommercialOzoneRoute
+  EquipmentRoute: typeof EquipmentRoute
+  LocationRoute: typeof LocationRoute
+  OzoneNewsRoute: typeof OzoneNewsRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ResidentialOzoneRoute: typeof ResidentialOzoneRoute
+  StormSystemsRoute: typeof StormSystemsRoute
+  WhyOzoneRoute: typeof WhyOzoneRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/animal-shelter-initiative': {
+      id: '/animal-shelter-initiative'
+      path: '/animal-shelter-initiative'
+      fullPath: '/animal-shelter-initiative'
+      preLoaderRoute: typeof AnimalShelterInitiativeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/commercial-ozone': {
+      id: '/commercial-ozone'
+      path: '/commercial-ozone'
+      fullPath: '/commercial-ozone'
+      preLoaderRoute: typeof CommercialOzoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/equipment': {
+      id: '/equipment'
+      path: '/equipment'
+      fullPath: '/equipment'
+      preLoaderRoute: typeof EquipmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/location': {
+      id: '/location'
+      path: '/location'
+      fullPath: '/location'
+      preLoaderRoute: typeof LocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ozone-news': {
+      id: '/ozone-news'
+      path: '/ozone-news'
+      fullPath: '/ozone-news'
+      preLoaderRoute: typeof OzoneNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/residential-ozone': {
+      id: '/residential-ozone'
+      path: '/residential-ozone'
+      fullPath: '/residential-ozone'
+      preLoaderRoute: typeof ResidentialOzoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/storm-systems': {
+      id: '/storm-systems'
+      path: '/storm-systems'
+      fullPath: '/storm-systems'
+      preLoaderRoute: typeof StormSystemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/why-ozone': {
+      id: '/why-ozone'
+      path: '/why-ozone'
+      fullPath: '/why-ozone'
+      preLoaderRoute: typeof WhyOzoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AnimalShelterInitiativeRoute: AnimalShelterInitiativeRoute,
+  CommercialOzoneRoute: CommercialOzoneRoute,
+  EquipmentRoute: EquipmentRoute,
+  LocationRoute: LocationRoute,
+  OzoneNewsRoute: OzoneNewsRoute,
+  PrivacyRoute: PrivacyRoute,
+  ResidentialOzoneRoute: ResidentialOzoneRoute,
+  StormSystemsRoute: StormSystemsRoute,
+  WhyOzoneRoute: WhyOzoneRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

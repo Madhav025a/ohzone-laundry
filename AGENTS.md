@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Use individual TanStack content routes with shared header/footer and browser-safe page content modules so every topic has a crawlable URL and unique metadata.
+- Keep business facts in a shared browser-safe data module and test numerical and supplier distinctions to prevent inaccurate content.
+- Keep uploaded and downloaded photography in Lovable Assets pointer files; separate illustrative stock photos from actual facility and product photography.
+- Keep this website informational: link to official payment and manufacturer services rather than implementing payments or inventing article downloads.

@@ -1,23 +1,418 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Leaf,
+  WashingMachine,
+  Smartphone,
+  Droplets,
+  Snowflake,
+  Heart,
+  MapPin,
+  Sparkles,
+  Check,
+  Wind,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { business, pageHead } from "@/lib/ohzone";
+import heroImage from "@/assets/laundromat-stock.asset.json";
+import laundryImage from "@/assets/laundry-reference.asset.json";
+import dogImage from "@/assets/shelter-dog-reference.asset.json";
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    ...pageHead(
+      "Ohzone Laundry | Modern Ozone Laundromat in Erie, PA",
+      "Discover the rebuilt Ohzone Laundry in Erie: Dexter X-Series washers and dryers, coins or DexterPay, and Pro-O3 ozone-assisted laundering.",
+      "/",
+    ),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: business.name,
+          url: "https://www.ohzonelaundry.com/",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: business.street,
+            addressLocality: business.city,
+            addressRegion: business.region,
+            postalCode: business.postalCode,
+            addressCountry: "US",
+          },
+        }),
+      },
+    ],
+  }),
+  component: Home,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <section className="hero">
+        <img
+          className="hero-photo"
+          src={heroImage.url}
+          alt="Illustrative stock photograph of commercial laundry machines, not the Ohzone facility"
+          fetchPriority="high"
+        />
+        <div className="site-container hero-content">
+          <div className="eyebrow">
+            <span className="h-px w-7 bg-aqua" /> A FRESH NEW CHAPTER IN ERIE, PENNSYLVANIA
+          </div>
+          <h1>
+            A fresher way to
+            <br />
+            do laundry.
+            <br />
+            <span>A smarter way to clean.</span>
+          </h1>
+          <p>
+            Welcome to the new Ohzone Laundry. Modern Dexter machines, easy mobile payments, and
+            ozone-assisted washing — all at your neighborhood laundromat.
+          </p>
+          <div className="hero-actions">
+            <Button asChild variant="hero">
+              <Link to="/location">
+                Plan your visit <ArrowUpRight />
+              </Link>
+            </Button>
+            <Button asChild variant="heroOutline">
+              <Link to="/why-ozone">
+                Discover ozone laundry <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+          <div className="hero-foot">
+            <Check size={13} /> Modern equipment <span className="mx-2">·</span> Convenient payments{" "}
+            <span className="mx-2">·</span> Ozone-assisted washing
+          </div>
+        </div>
+        <span className="stock-label">Temporary stock photo · New Ohzone photos coming soon</span>
+      </section>
+      <section className="promise-strip">
+        <div className="site-container promise-grid">
+          <div className="promise">
+            <WashingMachine />
+            <div>
+              <strong>New machines. A fresh start.</strong>
+              <small>Upgraded Dexter X-Series washers & dryers</small>
+            </div>
+          </div>
+          <div className="promise">
+            <Smartphone />
+            <div>
+              <strong>Your laundry. Your way to pay.</strong>
+              <small>Traditional coins or the DexterPay app</small>
+            </div>
+          </div>
+          <div className="promise">
+            <Leaf />
+            <div>
+              <strong>A little more mindful.</strong>
+              <small>Ozone technology. Cold-water possibilities.</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="site-container split">
+          <div>
+            <div className="eyebrow">REBUILT. REFRESHED. READY FOR YOU.</div>
+            <h2 className="section-heading">
+              A new chapter.
+              <br />
+              The same Erie spirit.
+            </h2>
+            <p className="section-copy">
+              A fresh start means more than new machines. After a fire destroyed our original
+              facility, owner Dave Heberle rebuilt Ohzone Laundry with a renewed commitment to the
+              community we call home.
+            </p>
+            <p className="section-copy">
+              Today, new Dexter X-Series washers and dryers, convenient payment options, and a new
+              Pro-O3 ozone system come together for a better laundry day.
+            </p>
+            <Link className="text-link" to="/about">
+              Get to know the new Ohzone <ArrowRight size={16} />
+            </Link>
+          </div>
+          <figure className="photo-frame">
+            <img
+              src={heroImage.url}
+              alt="Temporary illustrative laundromat stock photograph"
+              loading="lazy"
+            />
+            <div className="photo-note">
+              <Sparkles size={19} className="text-primary" /> A fresh start for your laundry day.
+            </div>
+            <figcaption>
+              Illustrative stock photo. Photograph of the rebuilt Ohzone facility to follow.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section className="section section-muted">
+        <div className="site-container">
+          <div className="center-heading">
+            <div className="eyebrow">MADE FOR YOUR LAUNDRY DAY</div>
+            <h2 className="section-heading">Not your everyday laundromat.</h2>
+            <p className="section-copy">
+              Thoughtfully upgraded, from the machines you use to the way you pay.
+            </p>
+          </div>
+          <div className="features">
+            {[
+              {
+                Icon: WashingMachine,
+                title: "A new generation of washers",
+                copy: "New Dexter X-Series washers bring modern controls and customizable cycle options to your laundry routine.",
+              },
+              {
+                Icon: Wind,
+                title: "Freshly upgraded dryers",
+                copy: "Modern Dexter dryers complete the new equipment experience at our rebuilt laundromat.",
+              },
+              {
+                Icon: Smartphone,
+                title: "Pay the way that suits you",
+                copy: "Bring your coins or use DexterPay on your smartphone. Convenient choices for a simpler laundry day.",
+              },
+            ].map(({ Icon, title, copy }) => (
+              <article className="feature-card" key={title}>
+                <div className="icon-well">
+                  <Icon size={23} />
+                </div>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </article>
+            ))}
+          </div>
+          <div className="text-center mt-7">
+            <Link className="text-link" to="/equipment">
+              Explore our equipment & payments <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="site-container split">
+          <figure className="photo-frame">
+            <img
+              src={laundryImage.url}
+              alt="Illustrative stock photograph of freshly folded towels"
+              loading="lazy"
+            />
+            <figcaption>Illustrative stock photography.</figcaption>
+          </figure>
+          <div>
+            <div className="eyebrow">
+              <Droplets size={15} /> THE OHZONE DIFFERENCE
+            </div>
+            <h2 className="section-heading">
+              The difference
+              <br />
+              is in the water.
+            </h2>
+            <p className="section-copy">
+              A fresh approach starts with oxygen. Our ozone system introduces ozone into wash water
+              to support the laundry process, with less reliance on heat and conventional chemicals.
+            </p>
+            <div className="ozone-list">
+              <div className="ozone-item">
+                <Snowflake />
+                <div>
+                  <h3>Cold water. New possibilities.</h3>
+                  <p>Ozone-assisted washing can reduce the need for heated wash water.</p>
+                </div>
+              </div>
+              <div className="ozone-item">
+                <Droplets />
+                <div>
+                  <h3>A more considered clean.</h3>
+                  <p>Help manage odors and reduce chemical use, depending on the wash program.</p>
+                </div>
+              </div>
+              <div className="ozone-item">
+                <Leaf />
+                <div>
+                  <h3>Mindful of fabrics — and the planet.</h3>
+                  <p>
+                    Less hot water and fewer harsh chemicals can support fabric care and a smaller
+                    environmental footprint.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <Link to="/why-ozone" className="text-link">
+              A simple guide to ozone laundry <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section className="supplier-band">
+        <div className="site-container supplier-inner">
+          <div className="flex gap-5 items-start">
+            <div className="icon-well shrink-0">
+              <Droplets />
+            </div>
+            <div>
+              <h3>New chapter. New ozone technology.</h3>
+              <p>
+                Our rebuilt laundromat now uses a Pro-O3 ozone laundry system, replacing the
+                equipment in our former facility.
+              </p>
+            </div>
+          </div>
+          <Button asChild variant="outline">
+            <a href="https://pro-o3.com/" target="_blank" rel="noreferrer">
+              Meet Pro-O3 <ArrowUpRight />
+            </a>
+          </Button>
+        </div>
+      </section>
+      <section className="section section-muted">
+        <div className="site-container">
+          <div className="center-heading">
+            <div className="eyebrow">BEYOND THE LAUNDROMAT</div>
+            <h2 className="section-heading">A fresh idea. A wider impact.</h2>
+            <p className="section-copy">
+              Explore how ozone-assisted laundering is finding its place in homes and businesses —
+              and right here in Erie.
+            </p>
+          </div>
+          <div className="two-grid">
+            <article className="product-card">
+              <div className="icon-well">
+                <Droplets />
+              </div>
+              <div className="product-label mt-6">AT HOME · WATER ENERGY STORM DELUXE</div>
+              <h3>Rethink your home laundry.</h3>
+              <p>
+                Compact residential systems introduce ozone into your washing machine’s incoming
+                cold water. Dave’s local initiative helps Erie households discover what’s possible.
+              </p>
+              <Link to="/residential-ozone" className="text-link">
+                Explore residential ozone <ArrowRight size={16} />
+              </Link>
+            </article>
+            <article className="product-card">
+              <div className="icon-well">
+                <WashingMachine />
+              </div>
+              <div className="product-label mt-6">AT WORK · WATER ENERGY STORM OPL DELUXE</div>
+              <h3>A new approach at scale.</h3>
+              <p>
+                Commercial ozone systems support larger laundry operations, where consistent wash
+                processes, linen care, and operating efficiency matter.
+              </p>
+              <Link to="/commercial-ozone" className="text-link">
+                Explore commercial ozone <ArrowRight size={16} />
+              </Link>
+            </article>
+          </div>
+          <p className="small-note text-center mt-6">
+            Storm systems are Water Energy products, separate from Ohzone’s installed Pro-O3 system.
+          </p>
+          <div className="text-center">
+            <Link to="/storm-systems" className="text-link">
+              Meet the Water Energy Storm systems <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section className="section article-band">
+        <div className="site-container split">
+          <div>
+            <div className="eyebrow">IDEAS WORTH SHARING</div>
+            <h2 className="section-heading">
+              Introducing ozone technology
+              <br />
+              to the masses.
+            </h2>
+            <p>
+              From commercial facilities to the family laundry room, Dave Heberle explores the next
+              chapter of ozone-assisted laundering — and how laundromats can help lead the
+              conversation.
+            </p>
+            <Button asChild variant="heroOutline">
+              <Link to="/ozone-news">
+                Explore Dave’s article <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+          <div className="article-meta">
+            <strong>OZONE NEWS</strong>
+            <span>Residential Ozone-Assisted Laundering</span>
+            <span>By Dave Heberle</span>
+            <span>Volume 53 · Number 6 · November 2025</span>
+            <p className="mt-5">A local perspective on a growing technology.</p>
+          </div>
+        </div>
+      </section>
+      <section className="section section-mint">
+        <div className="site-container split">
+          <div>
+            <div className="eyebrow">
+              <Heart size={14} /> CLEAN LAUNDRY. KINDER COMMUNITIES.
+            </div>
+            <h2 className="section-heading">
+              A little leftover detergent.
+              <br />A lot of good for local animals.
+            </h2>
+            <p className="section-copy">
+              What’s left in a detergent bottle can make a real difference. Dave’s volunteer-led
+              initiative rescues usable detergent and gives it a second purpose: helping animal
+              shelters wash bedding, blankets, and towels.
+            </p>
+            <div className="impact-row">
+              <div>
+                <strong>{business.historicalRescue.bottles}</strong>
+                <span>Bottles delivered</span>
+              </div>
+              <div>
+                <strong>1,050</strong>
+                <span>Up to laundry loads</span>
+              </div>
+            </div>
+            <p className="small-note">
+              Historical results documented in Dave’s guide — not a current program total.
+            </p>
+            <Link to="/animal-shelter-initiative" className="text-link">
+              Meet the detergent rescue initiative <ArrowRight size={16} />
+            </Link>
+          </div>
+          <figure className="photo-frame">
+            <img
+              src={dogImage.url}
+              alt="Illustrative stock photograph of a golden retriever, not a participating shelter animal"
+              loading="lazy"
+            />
+            <figcaption>
+              Illustrative stock photo. Actual initiative photographs to follow.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section className="visit-band">
+        <div className="site-container visit-inner">
+          <div>
+            <div className="eyebrow mb-3">
+              <MapPin size={14} /> RIGHT HERE IN ERIE
+            </div>
+            <h2>Your next laundry day starts here.</h2>
+            <p>
+              {business.street} · Erie, PA {business.postalCode}
+            </p>
+          </div>
+          <Button asChild size="lg">
+            <Link to="/location">
+              Plan your visit <ArrowUpRight />
+            </Link>
+          </Button>
+        </div>
+      </section>
+    </main>
   );
 }
