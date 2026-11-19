@@ -22,6 +22,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   }, [paused, slides.length]);
 
   const current = slides[index] ?? slides[0];
+  if (!current) return null;
 
   return (
     <div
