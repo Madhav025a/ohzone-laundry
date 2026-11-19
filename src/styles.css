@@ -1152,6 +1152,13 @@ details p {
   object-fit: cover;
   background: transparent;
 }
+/* Product cutouts beside copy stay contained and compact, not cropped. */
+.photo-side .guide-photo.side-unit img {
+  height: 240px;
+  padding: 20px;
+  object-fit: contain;
+  object-position: center;
+}
 @media (max-width: 960px) {
   .photo-side {
     grid-template-columns: 1fr;

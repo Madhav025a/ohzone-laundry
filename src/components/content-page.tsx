@@ -302,21 +302,25 @@ export function ResidentialContent() {
         </p>
       </Block>
       <Block title="Meet the Storm Deluxe">
-        <p>
-          Water Energy’s Storm Deluxe is a compact residential ozone laundry unit designed to
-          connect to the cold-water supply. It is a Water Energy product, not Ohzone’s announced
-          Pro-O3 system.
-        </p>
-        <External href="https://waterenergy.com/product/storm-deluxe/">
-          Explore Storm Deluxe
-        </External>
+        <div className="photo-side">
+          <div className="photo-side-copy">
+            <p>
+              Water Energy’s Storm Deluxe is a compact residential ozone laundry unit designed to
+              connect to the cold-water supply. It is a Water Energy product, not Ohzone’s
+              announced Pro-O3 system.
+            </p>
+            <External href="https://waterenergy.com/product/storm-deluxe/">
+              Explore Storm Deluxe
+            </External>
+          </div>
+          <GuidePhoto
+            className="unit-photo side-unit"
+            url={stormDeluxeUnit.url}
+            alt="Water Energy Storm Deluxe residential ozone laundry unit"
+            caption="Water Energy Storm Deluxe. Manufacturer product image, shown for education only."
+          />
+        </div>
       </Block>
-      <GuidePhoto
-        className="unit-photo"
-        url={stormDeluxeUnit.url}
-        alt="Water Energy Storm Deluxe residential ozone laundry unit"
-        caption="Water Energy Storm Deluxe. Manufacturer product image, shown for education only."
-      />
       <Block title="A first conversation for the Erie community">
         <div className="photo-side">
           <div className="photo-side-copy">
