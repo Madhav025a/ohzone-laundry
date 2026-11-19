@@ -377,7 +377,6 @@ export function CommercialContent() {
           their own sanitation and regulatory requirements.
         </p>
       </Block>
-      <CommercialCalculator />
       <GuidePhoto
         url={stormOplInstallation.url}
         alt="Two Storm OPL Deluxe units wall-mounted above a commercial washer in a laundry facility"
@@ -404,6 +403,7 @@ export function CommercialContent() {
         </p>
         <External href="https://pro-o3.com/">Visit Pro-O3</External>
       </Block>
+      <CommercialCalculator />
     </>
   );
 }
