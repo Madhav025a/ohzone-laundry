@@ -5,7 +5,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
       "About Ohzone Laundry | Erie, Pennsylvania",
-      "Meet Dave Heberle and the rebuilt Erie laundromat with modern equipment, ozone-assisted washing, and community initiatives.",
+      "Meet Dave Heberle and the rebuilt Erie laundromat with modern equipment, ozone technology coming soon, and community initiatives.",
       "/about",
     ),
   component: Page,

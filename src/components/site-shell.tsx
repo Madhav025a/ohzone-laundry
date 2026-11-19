@@ -138,6 +138,15 @@ export function SiteFooter() {
               <br />
               {business.city}, {business.region} {business.postalCode}
             </p>
+            <p>Open every day · {business.hours.display}</p>
+            <div className="footer-links mb-4">
+              {business.phones.map((phone) => (
+                <a key={phone.href} href={phone.href}>
+                  {phone.display}
+                </a>
+              ))}
+              <a href={`mailto:${business.email}`}>{business.email}</a>
+            </div>
             <div className="footer-links">
               <a href="https://pro-o3.com/" target="_blank" rel="noreferrer">
                 Pro-O3 ↗

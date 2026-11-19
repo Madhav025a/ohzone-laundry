@@ -86,14 +86,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "A rebuilt self-service laundromat in Erie with modern Dexter equipment and ozone-assisted washing.",
+          "A rebuilt self-service laundromat in Erie, open daily 6 AM–9 PM, with modern Dexter equipment and ozone technology coming soon.",
       },
       { name: "author", content: "Ohzone Laundry" },
       { property: "og:title", content: "Ohzone Laundry | Erie, Pennsylvania" },
       {
         property: "og:description",
         content:
-          "A rebuilt self-service laundromat in Erie with modern Dexter equipment and ozone-assisted washing.",
+          "A rebuilt self-service laundromat in Erie, open daily 6 AM–9 PM, with modern Dexter equipment and ozone technology coming soon.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

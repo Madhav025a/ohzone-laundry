@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead(
       "Ohzone Laundry | Modern Ozone Laundromat in Erie, PA",
-      "Discover the rebuilt Ohzone Laundry in Erie: Dexter X-Series washers and dryers, coins or DexterPay, and Pro-O3 ozone-assisted laundering.",
+      "Visit Ohzone Laundry in Erie daily from 6 AM to 9 PM. Modern Dexter machines, coins or DexterPay, with Pro-O3 ozone technology coming soon.",
       "/",
     ),
     scripts: [
@@ -35,6 +35,14 @@ export const Route = createFileRoute("/")({
           "@type": "LocalBusiness",
           name: business.name,
           url: "https://www.ohzonelaundry.com/",
+          telephone: business.phones[0]?.display,
+          email: business.email,
+          openingHoursSpecification: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: business.hours.days,
+            opens: business.hours.opens,
+            closes: business.hours.closes,
+          },
           address: {
             "@type": "PostalAddress",
             streetAddress: business.street,
@@ -71,8 +79,8 @@ function Home() {
             <span>A smarter way to clean.</span>
           </h1>
           <p>
-            Welcome to the new Ohzone Laundry. Modern Dexter machines, easy mobile payments, and
-            ozone-assisted washing — all at your neighborhood laundromat.
+            Welcome to the new Ohzone Laundry. Modern Dexter machines and easy mobile payments —
+            with ozone technology coming soon to your neighborhood laundromat.
           </p>
           <div className="hero-actions">
             <Button asChild variant="hero">
@@ -88,7 +96,7 @@ function Home() {
           </div>
           <div className="hero-foot">
             <Check size={13} /> Modern equipment <span className="mx-2">·</span> Convenient payments{" "}
-            <span className="mx-2">·</span> Ozone-assisted washing
+            <span className="mx-2">·</span> Ozone coming soon
           </div>
         </div>
         <span className="stock-label">Temporary stock photo · New Ohzone photos coming soon</span>
@@ -113,7 +121,7 @@ function Home() {
             <Leaf />
             <div>
               <strong>A little more mindful.</strong>
-              <small>Ozone technology. Cold-water possibilities.</small>
+              <small>Ozone technology coming soon.</small>
             </div>
           </div>
         </div>
@@ -133,8 +141,8 @@ function Home() {
               community we call home.
             </p>
             <p className="section-copy">
-              Today, new Dexter X-Series washers and dryers, convenient payment options, and a new
-              Pro-O3 ozone system come together for a better laundry day.
+              Today, new Dexter X-Series washers and dryers and convenient payment options make
+              laundry day easier. Pro-O3 ozone technology is coming soon to this location.
             </p>
             <Link className="text-link" to="/about">
               Get to know the new Ohzone <ArrowRight size={16} />
@@ -218,8 +226,9 @@ function Home() {
               is in the water.
             </h2>
             <p className="section-copy">
-              A fresh approach starts with oxygen. Our ozone system introduces ozone into wash water
-              to support the laundry process, with less reliance on heat and conventional chemicals.
+              A fresh approach starts with oxygen. Ozone technology, coming soon to Ohzone,
+              introduces ozone into wash water to support the laundry process, with less reliance on
+              heat and conventional chemicals.
             </p>
             <div className="ozone-list">
               <div className="ozone-item">
@@ -260,10 +269,10 @@ function Home() {
               <Droplets />
             </div>
             <div>
-              <h3>New chapter. New ozone technology.</h3>
+              <h3>New chapter. Ozone technology coming soon.</h3>
               <p>
-                Our rebuilt laundromat now uses a Pro-O3 ozone laundry system, replacing the
-                equipment in our former facility.
+                Pro-O3 is the announced supplier for our new ozone laundry technology. Ozone
+                technology is coming soon to this location.
               </p>
             </div>
           </div>
@@ -320,7 +329,7 @@ function Home() {
             </article>
           </div>
           <p className="small-note text-center mt-6">
-            Storm systems are Water Energy products, separate from Ohzone’s installed Pro-O3 system.
+            Storm systems are Water Energy products, separate from Ohzone’s announced Pro-O3 system.
           </p>
           <div className="text-center">
             <Link to="/storm-systems" className="text-link">
@@ -425,6 +434,7 @@ function Home() {
             <p>
               {business.street} · Erie, PA {business.postalCode}
             </p>
+            <p>Open every day · {business.hours.display}</p>
           </div>
           <Button asChild size="lg">
             <Link to="/location">

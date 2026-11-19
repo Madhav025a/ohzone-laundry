@@ -7,3 +7,6 @@
 - [x] Display the supplied article snapshots and update its summary — user confirmed display permission.
 - [x] Verify the updated pages and save changes.
 - [ ] Replace facility placeholders — waiting for rebuilt laundromat photographs.
+- [x] Add confirmed daily hours, both phone numbers, and general contact email.
+- [x] Align ozone availability with the latest coming-soon update throughout the site.
+- [x] Verify contact links and hours, then save the update.

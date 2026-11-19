@@ -5,7 +5,7 @@ export const Route = createFileRoute("/commercial-ozone")({
   head: () =>
     pageHead(
       "Commercial Ozone Laundry | Ozone-Assisted Laundry Technology",
-      "Learn about commercial ozone-assisted laundry applications and Water Energy Storm OPL Deluxe, separate from Ohzone’s installed Pro-O3 system.",
+      "Learn about commercial ozone-assisted laundry applications and Water Energy Storm OPL Deluxe, separate from Ohzone’s announced Pro-O3 system.",
       "/commercial-ozone",
     ),
   component: Page,

@@ -7,6 +7,8 @@ import {
   Mail,
   Copy,
   Check,
+  Phone,
+  Clock,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
@@ -93,12 +95,12 @@ export function AboutContent() {
       <Block title="A modern laundromat. A local story.">
         <p>
           Ohzone Laundry is a self-service laundromat in Erie, Pennsylvania, bringing together
-          modern laundry equipment and ozone-assisted washing technology.
+          modern laundry equipment with ozone technology coming soon to this location.
         </p>
         <p>
           After the original facility was destroyed by fire, owner Dave Heberle rebuilt the
           laundromat with new Dexter X-Series washers and dryers, coin and DexterPay payment
-          options, and a new ozone laundry system from Pro-O3.
+          options. Pro-O3 ozone technology is coming soon to this location.
         </p>
       </Block>
       <Block title="More than a place to wash">
@@ -165,18 +167,19 @@ export function OzoneContent() {
           </p>
         </div>
       </Block>
-      <Block title="Our current system: Pro-O3">
+      <Block title="Coming soon: Pro-O3 ozone technology">
         <p>
-          The rebuilt Ohzone Laundry uses a new Pro-O3 ozone laundry system. Pro-O3 develops systems
-          for vended laundromats and commercial on-premise operations. We do not claim a specific
-          installed model or certification without confirmation.
+          Ozone technology is coming soon to the rebuilt Ohzone Laundry, with Pro-O3 as the
+          announced supplier. Pro-O3 develops systems for vended laundromats and commercial
+          on-premise operations. We do not claim a specific installed model or certification without
+          confirmation.
         </p>
         <External href="https://pro-o3.com/">Explore Pro-O3</External>
       </Block>
       <Block title="At home and at work">
         <p>
           Ozone-assisted laundering also has residential and commercial applications. Water Energy’s
-          Storm systems are separate product offerings, not the equipment installed at Ohzone.
+          Storm systems are separate product offerings, not the announced equipment for Ohzone.
         </p>
         <div className="flex flex-wrap gap-5">
           <Link className="text-link" to="/residential-ozone">
@@ -292,7 +295,7 @@ export function ResidentialContent() {
       <Block title="Meet the Storm Deluxe">
         <p>
           Water Energy’s Storm Deluxe is a compact residential ozone laundry unit designed to
-          connect to the cold-water supply. It is a Water Energy product, not Ohzone’s installed
+          connect to the cold-water supply. It is a Water Energy product, not Ohzone’s announced
           Pro-O3 system.
         </p>
         <External href="https://waterenergy.com/product/storm-deluxe/">
@@ -364,8 +367,8 @@ export function CommercialContent() {
       </Block>
       <Block title="The technology at Ohzone">
         <p>
-          Our rebuilt vended laundromat uses a new Pro-O3 system. Pro-O3 also develops ozone systems
-          for commercial on-premise laundry.
+          Pro-O3 ozone technology is coming soon to our rebuilt vended laundromat. Pro-O3 also
+          develops ozone systems for commercial on-premise laundry.
         </p>
         <External href="https://pro-o3.com/">Visit Pro-O3</External>
       </Block>
@@ -378,7 +381,7 @@ export function StormContent() {
       <Block title="Ozone laundering for homes and businesses">
         <p>
           Water Energy’s Storm systems introduce ozone into wash water for residential and
-          commercial applications. These products are separate from Ohzone’s installed Pro-O3
+          commercial applications. These products are separate from Ohzone’s announced Pro-O3
           system.
         </p>
       </Block>
@@ -739,11 +742,49 @@ export function LocationContent() {
         </p>
         <External href={directionsUrl}>Get directions</External>
       </Block>
+      <div className="two-grid mb-10">
+        <Block title="Hours">
+          <div className="flex items-center gap-2 text-primary mb-4">
+            <Clock size={18} />
+            <span className="text-sm font-semibold">Open every day</span>
+          </div>
+          <dl className="grid gap-3">
+            {business.hours.days.map((day) => (
+              <div className="flex justify-between gap-4 text-sm" key={day}>
+                <dt>{day}</dt>
+                <dd className="font-semibold whitespace-nowrap">{business.hours.display}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="small-note mt-4">All hours are local Erie time.</p>
+        </Block>
+        <Block title="Contact us">
+          <div className="grid gap-3">
+            {business.phones.map((phone) => (
+              <Button asChild variant="outline" key={phone.href}>
+                <a href={phone.href}>
+                  <Phone />
+                  {phone.display}
+                </a>
+              </Button>
+            ))}
+            <Button asChild variant="outline">
+              <a href={`mailto:${business.email}`}>
+                <Mail />
+                {business.email}
+              </a>
+            </Button>
+          </div>
+          <div className="notice">
+            <p>Ozone technology coming soon to this location.</p>
+          </div>
+        </Block>
+      </div>
       <Placeholder label="Exterior of the rebuilt Ohzone Laundry" />
       <Block title="Before your visit">
         <p>
-          The address above is confirmed for the rebuilt Ohzone Laundry. Current hours, phone
-          number, and preferred general-contact email will be added once confirmed.
+          Visit us any day from 6:00 AM to 9:00 PM. Call either number above or email us if you have
+          a question before your visit.
         </p>
         <p>
           Ohzone is a self-service laundromat with new Dexter X-Series washers and dryers. Bring
