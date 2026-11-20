@@ -11,8 +11,8 @@ const nav = [
   { to: "/equipment", label: "Our Equipment" },
   { to: "/residential-ozone", label: "Home & Business" },
   { to: "/animal-shelter-initiative", label: "Community" },
-  { to: "/contact", label: "Contact" },
   { to: "/location", label: "Location" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 export function Wordmark() {
   return (
