@@ -257,7 +257,7 @@ export function StrategyContent() {
             </p>
             <div className="flex flex-wrap gap-4">
               <External href="https://waterenergy.com/product/storm-deluxe/">Explore Storm Deluxe</External>
-              <Button asChild variant="outline">
+              <Button asChild>
                 <Link to="/residential-ozone" hash="savings-heading">
                   Try residential calculator <ArrowRight />
                 </Link>
