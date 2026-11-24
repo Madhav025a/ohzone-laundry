@@ -7,7 +7,6 @@ import { SavingsCalculator } from "@/components/ozone-tools";
 import speedyWeeny from "@/assets/speedy-weeny-1947.asset.json";
 import stormDeluxeUnit from "@/assets/storm-deluxe-product.asset.json";
 import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
-import stormOplInstallation from "@/assets/storm-opl-installation.asset.json";
 import { microwaveTimeline, ozoneTimeline, type Milestone } from "@/lib/strategy";
 
 function Timeline({ items, label }: { items: readonly Milestone[]; label: string }) {
@@ -198,10 +197,6 @@ export function StrategyContent() {
           </figure>
         </div>
       </Block>
-      <figure className="guide-photo wide-photo">
-        <img src={stormOplInstallation.url} alt="Two Storm OPL Deluxe units mounted above a commercial washer" loading="lazy" />
-        <figcaption>Storm OPL Deluxe units above a commercial washer. Water Energy installation, not Ohzone’s facility.</figcaption>
-      </figure>
 
       <Block title="Introducing residential ozone laundry to the Erie community">
         <p>
