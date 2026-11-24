@@ -3,7 +3,6 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Block, External } from "@/components/content-page";
-import { SavingsCalculator } from "@/components/ozone-tools";
 import speedyWeeny from "@/assets/speedy-weeny-1947.asset.json";
 import stormDeluxeUnit from "@/assets/storm-deluxe-product.asset.json";
 import kitchen70s from "@/assets/kitchen-1970s-microwave.webp.asset.json";
@@ -256,7 +255,14 @@ export function StrategyContent() {
               Ohzone does not manufacture, sell, or install the Storm Deluxe. Check details with
               Water Energy.
             </p>
-            <External href="https://waterenergy.com/product/storm-deluxe/">Explore Storm Deluxe</External>
+            <div className="flex flex-wrap gap-4">
+              <External href="https://waterenergy.com/product/storm-deluxe/">Explore Storm Deluxe</External>
+              <Button asChild variant="outline">
+                <Link to="/residential-ozone" hash="savings-heading">
+                  Try residential calculator <ArrowRight />
+                </Link>
+              </Button>
+            </div>
           </div>
           <figure className="guide-photo unit-photo side-unit">
             <img src={stormDeluxeUnit.url} alt="Water Energy Storm Deluxe residential ozone laundry unit" loading="lazy" />
@@ -264,8 +270,6 @@ export function StrategyContent() {
           </figure>
         </div>
       </Block>
-
-      <SavingsCalculator />
 
       <Block title="Ozone technology for commercial laundry">
         <div className="photo-side">
