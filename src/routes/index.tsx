@@ -22,6 +22,7 @@ import dogImage from "@/assets/kabuka-woodland.asset.json";
 import articlePage from "@/assets/ozone-news-page-20.asset.json";
 import stormPhoto from "@/assets/storm-deluxe-product.asset.json";
 import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
+import kitchen70s from "@/assets/kitchen-1970s-microwave.webp.asset.json";
 import heroInterior from "@/assets/hero-laundromat-interior.webp.asset.json";
 import heroTowels from "@/assets/hero-fresh-towels.webp.asset.json";
 import heroBubbles from "@/assets/hero-ozone-bubbles.webp.asset.json";
@@ -413,6 +414,48 @@ function Home() {
               <br />
               Displayed with permission.
             </p>
+          </div>
+        </div>
+      </section>
+      <section className="section strategy-band">
+        <div className="site-container split">
+          <figure className="photo-frame photo-contain">
+            <img
+              src={kitchen70s.url}
+              alt="Illustrative photo of a 1970s home kitchen with a wood-grain countertop microwave oven"
+              loading="lazy"
+            />
+            <figcaption>Illustrative photo of a 1970s home kitchen microwave.</figcaption>
+          </figure>
+          <div>
+            <div className="eyebrow">FROM DAVE’S WRITING</div>
+            <h2 className="section-heading">
+              Could ozone laundry
+              <br />
+              be the next microwave?
+            </h2>
+            <p className="section-copy">
+              Microwaves were once baffling, bulky, and feared. It took decades to go from a
+              750-pound commercial unit to a kitchen staple in most American homes. Dave Heberle
+              tells that story — and asks whether residential ozone laundry can follow the same
+              path, faster.
+            </p>
+            <div className="strategy-years" aria-hidden="true">
+              <span>1945</span>
+              <span>1947</span>
+              <span>1967</span>
+              <span>1986</span>
+              <span>Now</span>
+            </div>
+            <p className="small-note">
+              The full page walks through the microwave and ozone timelines, the barriers, and
+              what could change things.
+            </p>
+            <Button asChild>
+              <Link to="/residential-ozone-strategy">
+                Read Dave’s microwave story <ArrowRight />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
