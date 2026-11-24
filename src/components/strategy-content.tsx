@@ -6,7 +6,6 @@ import { Block, External } from "@/components/content-page";
 import { SavingsCalculator } from "@/components/ozone-tools";
 import speedyWeeny from "@/assets/speedy-weeny-1947.asset.json";
 import stormDeluxeUnit from "@/assets/storm-deluxe-product.asset.json";
-import stormPhoto from "@/assets/storm-deluxe.asset.json";
 import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
 import stormOplInstallation from "@/assets/storm-opl-installation.asset.json";
 import { microwaveTimeline, ozoneTimeline, type Milestone } from "@/lib/strategy";
@@ -152,10 +151,6 @@ export function StrategyContent() {
           </figure>
         </div>
       </Block>
-      <figure className="guide-photo wide-photo">
-        <img src={stormPhoto.url} alt="Storm Deluxe unit mounted above a residential washing machine" loading="lazy" />
-        <figcaption>Actual home installation photograph supplied by Dave.</figcaption>
-      </figure>
 
       <SavingsCalculator />
 
