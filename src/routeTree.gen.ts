@@ -19,6 +19,7 @@ import { Route as LocationRouteImport } from './routes/location'
 import { Route as OzoneNewsRouteImport } from './routes/ozone-news'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResidentialOzoneRouteImport } from './routes/residential-ozone'
+import { Route as ResidentialOzoneStrategyRouteImport } from './routes/residential-ozone-strategy'
 import { Route as StormSystemsRouteImport } from './routes/storm-systems'
 import { Route as WhyOzoneRouteImport } from './routes/why-ozone'
 
@@ -72,6 +73,12 @@ const ResidentialOzoneRoute = ResidentialOzoneRouteImport.update({
   path: '/residential-ozone',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResidentialOzoneStrategyRoute =
+  ResidentialOzoneStrategyRouteImport.update({
+    id: '/residential-ozone-strategy',
+    path: '/residential-ozone-strategy',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const StormSystemsRoute = StormSystemsRouteImport.update({
   id: '/storm-systems',
   path: '/storm-systems',
@@ -94,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/ozone-news': typeof OzoneNewsRoute
   '/privacy': typeof PrivacyRoute
   '/residential-ozone': typeof ResidentialOzoneRoute
+  '/residential-ozone-strategy': typeof ResidentialOzoneStrategyRoute
   '/storm-systems': typeof StormSystemsRoute
   '/why-ozone': typeof WhyOzoneRoute
 }
@@ -108,6 +116,7 @@ export interface FileRoutesByTo {
   '/ozone-news': typeof OzoneNewsRoute
   '/privacy': typeof PrivacyRoute
   '/residential-ozone': typeof ResidentialOzoneRoute
+  '/residential-ozone-strategy': typeof ResidentialOzoneStrategyRoute
   '/storm-systems': typeof StormSystemsRoute
   '/why-ozone': typeof WhyOzoneRoute
 }
@@ -123,6 +132,7 @@ export interface FileRoutesById {
   '/ozone-news': typeof OzoneNewsRoute
   '/privacy': typeof PrivacyRoute
   '/residential-ozone': typeof ResidentialOzoneRoute
+  '/residential-ozone-strategy': typeof ResidentialOzoneStrategyRoute
   '/storm-systems': typeof StormSystemsRoute
   '/why-ozone': typeof WhyOzoneRoute
 }
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/ozone-news'
     | '/privacy'
     | '/residential-ozone'
+    | '/residential-ozone-strategy'
     | '/storm-systems'
     | '/why-ozone'
   fileRoutesByTo: FileRoutesByTo
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/ozone-news'
     | '/privacy'
     | '/residential-ozone'
+    | '/residential-ozone-strategy'
     | '/storm-systems'
     | '/why-ozone'
   id:
@@ -167,6 +179,7 @@ export interface FileRouteTypes {
     | '/ozone-news'
     | '/privacy'
     | '/residential-ozone'
+    | '/residential-ozone-strategy'
     | '/storm-systems'
     | '/why-ozone'
   fileRoutesById: FileRoutesById
@@ -182,6 +195,7 @@ export interface RootRouteChildren {
   OzoneNewsRoute: typeof OzoneNewsRoute
   PrivacyRoute: typeof PrivacyRoute
   ResidentialOzoneRoute: typeof ResidentialOzoneRoute
+  ResidentialOzoneStrategyRoute: typeof ResidentialOzoneStrategyRoute
   StormSystemsRoute: typeof StormSystemsRoute
   WhyOzoneRoute: typeof WhyOzoneRoute
 }
@@ -258,6 +272,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResidentialOzoneRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/residential-ozone-strategy': {
+      id: '/residential-ozone-strategy'
+      path: '/residential-ozone-strategy'
+      fullPath: '/residential-ozone-strategy'
+      preLoaderRoute: typeof ResidentialOzoneStrategyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/storm-systems': {
       id: '/storm-systems'
       path: '/storm-systems'
@@ -286,6 +307,7 @@ const rootRouteChildren: RootRouteChildren = {
   OzoneNewsRoute: OzoneNewsRoute,
   PrivacyRoute: PrivacyRoute,
   ResidentialOzoneRoute: ResidentialOzoneRoute,
+  ResidentialOzoneStrategyRoute: ResidentialOzoneStrategyRoute,
   StormSystemsRoute: StormSystemsRoute,
   WhyOzoneRoute: WhyOzoneRoute,
 }

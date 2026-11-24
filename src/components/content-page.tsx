@@ -380,6 +380,9 @@ export function ResidentialContent() {
         <Button asChild variant="outline">
           <Link to="/storm-systems">Compare Storm systems</Link>
         </Button>
+        <Button asChild variant="outline">
+          <Link to="/residential-ozone-strategy">Could ozone be the next microwave?</Link>
+        </Button>
         <Button asChild>
           <Link to="/contact" search={{ topic: "residential" }}>Ask about Storm Deluxe <ArrowRight /></Link>
         </Button>
