@@ -111,7 +111,7 @@ export function AboutContent() {
   return (
     <>
       <Placeholder label="The rebuilt Ohzone Laundry" />
-      <Block title="A modern laundromat. A local story.">
+      <Block title="A modern laundromat, a local story">
         <p>
           Ohzone Laundry is a self-service laundromat in Erie, Pennsylvania, bringing together
           modern laundry equipment with ozone technology coming soon to this location.

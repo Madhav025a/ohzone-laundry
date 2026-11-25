@@ -82,7 +82,7 @@ function Points({ items }: { items: readonly (readonly [string, string])[] }) {
 export function StrategyContent() {
   return (
     <>
-      <Block title="Consider upgrading the way you launder at home. Think microwave ovens, and their benefits.">
+      <Block title="Consider upgrading the way you launder at home — think microwave ovens, and their benefits">
         <p className="small-note">By Dave Heberle, Ohzone Laundry</p>
         <div className="photo-side">
           <div className="photo-side-copy">
@@ -228,7 +228,7 @@ export function StrategyContent() {
         </blockquote>
       </Block>
 
-      <Block title="It’s not only laundering that’s currently being helped by ozone. Other industries rely on ozone in major ways, including:">
+      <Block title="It’s not only laundering that’s currently being helped by ozone — other industries rely on ozone in major ways, including:">
         <figure className="guide-photo wide-photo">
           <img src={waterTreatment.url} alt="Water treatment plant with stainless steel ozone generators and blue pipes" loading="lazy" />
           <figcaption>Illustrative photo of ozone equipment at a water treatment plant.</figcaption>

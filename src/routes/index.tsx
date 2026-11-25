@@ -106,9 +106,9 @@ function Home() {
           <h1>
             A fresher way to
             <br />
-            do laundry.
+            do laundry
             <br />
-            <span>A smarter way to clean.</span>
+            <span>A smarter way to clean</span>
           </h1>
           <p>
             Welcome to the new Ohzone Laundry. Modern Dexter machines and easy mobile payments —
@@ -162,9 +162,9 @@ function Home() {
           <div>
             <div className="eyebrow">REBUILT. REFRESHED. READY FOR YOU.</div>
             <h2 className="section-heading">
-              A new chapter.
+              A new chapter
               <br />
-              The same Erie spirit.
+              The same Erie spirit
             </h2>
             <p className="section-copy">
               A fresh start means more than new machines. After a fire destroyed our original
@@ -198,7 +198,7 @@ function Home() {
         <div className="site-container">
           <div className="center-heading">
             <div className="eyebrow">MADE FOR YOUR LAUNDRY DAY</div>
-            <h2 className="section-heading">Not your everyday laundromat.</h2>
+            <h2 className="section-heading">Not your everyday laundromat</h2>
             <p className="section-copy">
               Thoughtfully upgraded, from the machines you use to the way you pay.
             </p>
@@ -254,7 +254,7 @@ function Home() {
             <h2 className="section-heading">
               The difference
               <br />
-              is in the water.
+              is in the water
             </h2>
             <p className="section-copy">
               A fresh approach starts with oxygen. Ozone technology, coming soon to Ohzone,
@@ -265,21 +265,21 @@ function Home() {
               <div className="ozone-item">
                 <Snowflake />
                 <div>
-                  <h3>Cold water. New possibilities.</h3>
+                  <h3>Cold water, new possibilities</h3>
                   <p>Ozone-assisted washing can reduce the need for heated wash water.</p>
                 </div>
               </div>
               <div className="ozone-item">
                 <Droplets />
                 <div>
-                  <h3>A more considered clean.</h3>
+                  <h3>A more considered clean</h3>
                   <p>Help manage odors and reduce chemical use, depending on the wash program.</p>
                 </div>
               </div>
               <div className="ozone-item">
                 <Leaf />
                 <div>
-                  <h3>Mindful of fabrics — and the planet.</h3>
+                  <h3>Mindful of fabrics — and the planet</h3>
                   <p>
                     Less hot water and fewer harsh chemicals can support fabric care and a smaller
                     environmental footprint.
@@ -300,7 +300,7 @@ function Home() {
               <Droplets />
             </div>
             <div>
-              <h3>New chapter. Ozone technology coming soon.</h3>
+              <h3>New chapter — ozone technology coming soon</h3>
               <p>
                 Pro-O3 is the announced supplier for our new ozone laundry technology. Ozone
                 technology is coming soon to this location.
@@ -318,7 +318,7 @@ function Home() {
         <div className="site-container">
           <div className="center-heading">
             <div className="eyebrow">BEYOND THE LAUNDROMAT</div>
-            <h2 className="section-heading">A fresh idea. A wider impact.</h2>
+            <h2 className="section-heading">A fresh idea, a wider impact</h2>
             <p className="section-copy">
               Explore how ozone-assisted laundering is finding its place in homes and businesses —
               and right here in Erie.
@@ -335,7 +335,7 @@ function Home() {
                 <figcaption>Storm Deluxe. Supplied product photo, shown for education only.</figcaption>
               </figure>
               <div className="product-label mt-6">AT HOME · WATER ENERGY STORM DELUXE</div>
-              <h3>Rethink your home laundry.</h3>
+              <h3>Rethink your home laundry</h3>
               <p>
                 Compact residential systems introduce ozone into your washing machine’s incoming
                 cold water. Dave’s local initiative helps Erie households discover what’s possible.
@@ -356,7 +356,7 @@ function Home() {
                 </figcaption>
               </figure>
               <div className="product-label mt-6">AT WORK · WATER ENERGY STORM OPL DELUXE</div>
-              <h3>A new approach at scale.</h3>
+              <h3>A new approach at scale</h3>
               <p>
                 Commercial ozone systems support larger laundry operations, where consistent wash
                 processes, linen care, and operating efficiency matter.
@@ -383,7 +383,7 @@ function Home() {
             <h2 className="section-heading">
               Introducing ozone technology
               <br />
-              to the masses.
+              to the masses
             </h2>
             <p>
               From commercial facilities to the family laundry room, Dave Heberle explores the next
@@ -466,8 +466,8 @@ function Home() {
               <Heart size={14} /> CLEAN LAUNDRY. KINDER COMMUNITIES.
             </div>
             <h2 className="section-heading">
-              A little leftover detergent.
-              <br />A lot of good for local animals.
+              A little leftover detergent
+              <br />A lot of good for local animals
             </h2>
             <p className="section-copy">
               What’s left in a detergent bottle can make a real difference. Dave’s volunteer-led
@@ -510,7 +510,7 @@ function Home() {
             <div className="eyebrow mb-3">
               <MapPin size={14} /> RIGHT HERE IN ERIE
             </div>
-            <h2>Your next laundry day starts here.</h2>
+            <h2>Your next laundry day starts here</h2>
             <p>
               {business.street} · Erie, PA {business.postalCode}
             </p>

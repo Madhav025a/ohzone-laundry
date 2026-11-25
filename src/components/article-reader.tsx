@@ -19,7 +19,7 @@ export function ArticleReader() {
         />
         <div>
           <div className="eyebrow">OZONE NEWS · NOVEMBER 2025</div>
-          <h2>Read Dave’s published article.</h2>
+          <h2>Read Dave’s published article</h2>
           <p>Introducing Ozone Technology to the Masses; Residential Ozone-Assisted Laundering.</p>
           <p className="small-note">
             By Dave Heberle · Volume 53, Number 6 · Pages 20–21

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/equipment")({
 function Page() {
   return (
     <ContentPage
-      title="Modern machines. Convenient payments."
+      title="Modern machines, convenient payments"
       intro="New Dexter X-Series washers and dryers. Traditional coins or DexterPay."
     >
       <EquipmentContent />
