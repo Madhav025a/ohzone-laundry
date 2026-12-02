@@ -18,6 +18,7 @@ export const business = {
     display: "6:00 AM – 9:00 PM",
     timeZone: "America/New_York",
   },
+  dexterPayLocation: "12513",
   payments: ["Traditional coins", "DexterPay"],
   initiativeEmail: "dave03zone@gmail.com",
   historicalRescue: { bottles: 220, fluidOuncesPerBottle: 10, maxLoads: 1050, currentTotal: false },

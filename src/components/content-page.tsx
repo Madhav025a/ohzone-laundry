@@ -20,6 +20,7 @@ import { LocationMap } from "@/components/location-map";
 import { OzoneSequence, WashComparison, SavingsCalculator } from "@/components/ozone-tools";
 import { RescueStepper, DetergentChecker } from "@/components/community-tools";
 import { classifyRescuedDetergent, rescueGuide, type DetergentCondition } from "@/lib/rescue-guide";
+import { DexterPayGuide } from "@/components/dexterpay-guide";
 import kabuka from "@/assets/kabuka-woodland.asset.json";
 import stormPhoto from "@/assets/storm-deluxe.asset.json";
 import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
@@ -220,18 +221,7 @@ export function EquipmentContent() {
           Traditional coins remain available. Prefer your phone? DexterPay provides mobile payment
           and lets you track the progress of your laundry.
         </p>
-        <ol>
-          <li>Download the official DexterPay app and follow its account setup instructions.</li>
-          <li>
-            Use the laundromat’s posted location information to select the correct location and
-            machine.
-          </li>
-          <li>
-            Select your supported cycle and follow the app and machine instructions to pay and
-            start.
-          </li>
-          <li>Track your load’s progress in the app.</li>
-        </ol>
+        <DexterPayGuide />
         <p>
           Supported payment options and machine features depend on the installed configuration.
           Check the app and on-site instructions.
@@ -853,7 +843,8 @@ export function LocationContent() {
         </p>
         <p>
           Ohzone is a self-service laundromat with new Dexter X-Series washers and dryers. Bring
-          traditional coins or use the DexterPay mobile app.
+          traditional coins or use the DexterPay mobile app — select location #{business.dexterPayLocation}
+          in the app.
         </p>
         <Button asChild variant="outline">
           <Link to="/equipment">
