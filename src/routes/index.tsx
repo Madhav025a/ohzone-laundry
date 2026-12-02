@@ -71,7 +71,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead(
       "Ohzone Laundry | Modern Ozone Laundromat in Erie, PA",
-      "Visit Ohzone Laundry in Erie daily from 6 AM to 9 PM. Modern Dexter machines, coins or DexterPay, with Pro-O3 ozone technology coming soon.",
+      "Visit Ohzone Laundry in Erie daily from 6 AM to 10 PM. Modern Dexter machines, coins or DexterPay, with Pro-O3 ozone technology coming soon.",
       "/",
     ),
     scripts: [

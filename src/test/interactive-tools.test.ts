@@ -1,16 +1,16 @@
 import { describe, it, expect } from "vitest";
 import { openingStatus, laundryMinutes, savingsEstimate, checkDetergent, commercialAnnualSavings, commercialPeriodBreakdown, COMMERCIAL_OZONE_RATES, COMMERCIAL_RATE_WITHOUT, COMMERCIAL_RATE_WITH } from "@/lib/interactive-tools";
-describe("Erie live hours: 6 AM–9 PM daily", () => {
+describe("Erie live hours: 6 AM–10 PM daily", () => {
   it("opens at exactly 6 AM local time", () => {
     expect(openingStatus(new Date("2026-11-19T10:59:00Z"))).toEqual({ isOpen: false, minutesUntilChange: 1 });
-    expect(openingStatus(new Date("2026-11-19T11:00:00Z"))).toEqual({ isOpen: true, minutesUntilChange: 900 });
+    expect(openingStatus(new Date("2026-11-19T11:00:00Z"))).toEqual({ isOpen: true, minutesUntilChange: 960 });
   });
-  it("closes at exactly 9 PM local time", () => {
-    expect(openingStatus(new Date("2026-11-20T01:59:00Z"))).toEqual({ isOpen: true, minutesUntilChange: 1 });
-    expect(openingStatus(new Date("2026-11-20T02:00:00Z"))).toEqual({ isOpen: false, minutesUntilChange: 540 });
+  it("closes at exactly 10 PM local time", () => {
+    expect(openingStatus(new Date("2026-11-20T02:59:00Z"))).toEqual({ isOpen: true, minutesUntilChange: 1 });
+    expect(openingStatus(new Date("2026-11-20T03:00:00Z"))).toEqual({ isOpen: false, minutesUntilChange: 480 });
   });
   it("handles summer daylight saving time and Sunday", () => {
-    expect(openingStatus(new Date("2026-07-19T10:00:00Z"))).toEqual({ isOpen: true, minutesUntilChange: 900 });
+    expect(openingStatus(new Date("2026-07-19T10:00:00Z"))).toEqual({ isOpen: true, minutesUntilChange: 960 });
   });
 });
 describe("Adjustable hypothetical calculators", () => {

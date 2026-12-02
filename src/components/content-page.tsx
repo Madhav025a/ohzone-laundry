@@ -842,7 +842,7 @@ export function LocationContent() {
       <FacilityPhoto id="lounge" />
       <Block title="Before your visit">
         <p>
-          Visit us any day from 6:00 AM to 9:00 PM. Call either number above or email us if you have
+          Visit us any day from 6:00 AM to 10:00 PM. Call either number above or email us if you have
           a question before your visit.
         </p>
         <p>
@@ -855,6 +855,14 @@ export function LocationContent() {
             Equipment & payment information <ArrowRight />
           </Link>
         </Button>
+      </Block>
+      <Block title="Pay with DexterPay">
+        <p>
+          Skip the coins. The DexterPay app lets you start and watch your machines from your phone —
+          select location #{business.dexterPayLocation} for Ohzone Laundry. The poster below shows the
+          four steps.
+        </p>
+        <DexterPayGuide />
       </Block>
       <Block title="Questions about the community initiative?">
         <p>

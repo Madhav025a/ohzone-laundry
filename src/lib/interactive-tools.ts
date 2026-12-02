@@ -7,7 +7,7 @@ export function openingStatus(now: Date) {
   }).formatToParts(now);
   const minutes = Number(parts.find((p) => p.type === "hour")?.value) * 60 + Number(parts.find((p) => p.type === "minute")?.value);
   const [openHour = 6, openMinute = 0] = business.hours.opens.split(":").map(Number);
-  const [closeHour = 21, closeMinute = 0] = business.hours.closes.split(":").map(Number);
+  const [closeHour = 22, closeMinute = 0] = business.hours.closes.split(":").map(Number);
   const opens = openHour * 60 + openMinute;
   const closes = closeHour * 60 + closeMinute;
   const isOpen = minutes >= opens && minutes < closes;

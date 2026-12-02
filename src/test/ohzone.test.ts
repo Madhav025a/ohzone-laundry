@@ -15,7 +15,7 @@ describe("Confirmed Ohzone facts", () => {
   it("retains both coins and DexterPay", () => {
     expect(business.payments).toEqual(["Traditional coins", "DexterPay"]);
   });
-  it("opens all seven days from 6 AM to 9 PM Erie time", () => {
+  it("opens all seven days from 6 AM to 10 PM Erie time", () => {
     expect(business.hours.days).toEqual([
       "Monday",
       "Tuesday",
@@ -26,7 +26,7 @@ describe("Confirmed Ohzone facts", () => {
       "Sunday",
     ]);
     expect(business.hours.opens).toBe("06:00");
-    expect(business.hours.closes).toBe("21:00");
+    expect(business.hours.closes).toBe("22:00");
     expect(business.hours.timeZone).toBe("America/New_York");
   });
   it("uses both confirmed phone numbers", () => {

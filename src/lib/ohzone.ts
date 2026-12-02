@@ -14,8 +14,8 @@ export const business = {
   hours: {
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     opens: "06:00",
-    closes: "21:00",
-    display: "6:00 AM – 9:00 PM",
+    closes: "22:00",
+    display: "6:00 AM – 10:00 PM",
     timeZone: "America/New_York",
   },
   dexterPayLocation: "12513",

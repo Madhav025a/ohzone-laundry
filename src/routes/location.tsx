@@ -5,7 +5,7 @@ export const Route = createFileRoute("/location")({
   head: () =>
     pageHead(
       "Visit Ohzone Laundry | Erie, PA",
-      "Visit Ohzone Laundry at 1301 East Grandview Blvd, Erie, PA 16504. Open every day 6 AM–9 PM. Call 814-449-0726 or 814-490-7636.",
+      "Visit Ohzone Laundry at 1301 East Grandview Blvd, Erie, PA 16504. Open every day 6 AM–10 PM. Call 814-449-0726 or 814-490-7636.",
       "/location",
     ),
   component: Page,
