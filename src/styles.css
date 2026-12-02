@@ -1403,3 +1403,22 @@ details[open]::details-content { height: auto; }
 .facility-tile figcaption { position: absolute; inset: auto 0 0; padding: 2rem .9rem .8rem; font-size: .82rem; font-weight: 600; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .65)); }
 @media (max-width: 760px) { .facility-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .facility-gallery { grid-template-columns: 1fr; } .facility-tile img { aspect-ratio: 4 / 3; } }
+
+.comparison-after-layer, .comparison-before-layer { position: absolute; inset: 0; pointer-events: none; }
+.comparison-after-layer { background: linear-gradient(180deg, oklch(0.75 0.12 220 / .28), oklch(0.85 0.1 180 / .18)); }
+.comparison-before-layer { background: linear-gradient(180deg, oklch(0.75 0.14 50 / .3), oklch(0.7 0.12 30 / .2)); }
+.comparison-tag { position: absolute; top: 12px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+.comparison-tag.before { left: 12px; background: oklch(0.55 0.16 40); }
+.comparison-tag.after { right: 12px; background: var(--primary); }
+.comparison-badge { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgb(255 255 255 / .92); box-shadow: 0 4px 14px rgb(0 0 0 / .15); animation: badge-float 3.2s ease-in-out infinite; white-space: nowrap; }
+.comparison-badge svg { width: 16px; height: 16px; }
+.comparison-badge.before { color: oklch(0.5 0.16 40); }
+.comparison-badge.after { color: var(--primary); }
+.comparison-badge:nth-of-type(2) { animation-delay: .6s; } .comparison-badge:nth-of-type(3) { animation-delay: 1.2s; }
+@keyframes badge-float { 50% { transform: translateY(-5px); } }
+.ozone-bubble { position: absolute; bottom: -20px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .9); background: rgb(180 230 255 / .35); animation: bubble-rise 4s ease-in infinite; }
+@keyframes bubble-rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-110%) translateY(-300px); opacity: 0; } }
+.steam-wisp { position: absolute; bottom: 10%; width: 18px; height: 60px; border-radius: 50%; background: rgb(255 255 255 / .55); filter: blur(6px); animation: steam-rise 3s ease-out infinite; }
+@keyframes steam-rise { 0% { transform: translateY(0) scaleX(1); opacity: 0; } 30% { opacity: .8; } 100% { transform: translateY(-160px) scaleX(1.6); opacity: 0; } }
+@media (max-width: 560px) { .comparison-badge { font-size: 10px; padding: 4px 8px; } .comparison-badge svg { width: 12px; height: 12px; } }
+@media (prefers-reduced-motion: reduce) { .comparison-badge, .ozone-bubble, .steam-wisp { animation: none; } }
