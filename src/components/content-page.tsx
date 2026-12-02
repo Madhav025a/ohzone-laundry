@@ -798,7 +798,6 @@ export function LocationContent() {
         </p>
         <External href={directionsUrl}>Get directions</External>
       </Block>
-      <FacilityPhoto id="exterior" />
       <LocationMap />
       <LoadEstimator />
       <div className="two-grid mb-10">
@@ -839,7 +838,6 @@ export function LocationContent() {
           </div>
         </Block>
       </div>
-      <FacilityPhoto id="lounge" />
       <Block title="Before your visit">
         <p>
           Visit us any day from 6:00 AM to 10:00 PM. Call either number above or email us if you have
