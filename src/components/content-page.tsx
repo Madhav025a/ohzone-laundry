@@ -21,6 +21,7 @@ import { OzoneSequence, WashComparison, SavingsCalculator } from "@/components/o
 import { RescueStepper, DetergentChecker } from "@/components/community-tools";
 import { classifyRescuedDetergent, rescueGuide, type DetergentCondition } from "@/lib/rescue-guide";
 import { DexterPayGuide } from "@/components/dexterpay-guide";
+import { FacilityPhoto, FacilityGallery } from "@/components/facility-photos";
 import kabuka from "@/assets/kabuka-woodland.asset.json";
 import stormPhoto from "@/assets/storm-deluxe.asset.json";
 import stormOplUnit from "@/assets/storm-opl-deluxe-unit.asset.json";
@@ -111,7 +112,7 @@ export function External({ href, children }: { href: string; children: ReactNode
 export function AboutContent() {
   return (
     <>
-      <Placeholder label="The rebuilt Ohzone Laundry" />
+      <FacilityPhoto id="exterior" />
       <Block title="A modern laundromat, a local story">
         <p>
           Ohzone Laundry is a self-service laundromat in Erie, Pennsylvania, bringing together
@@ -122,6 +123,7 @@ export function AboutContent() {
           laundromat with new Dexter X-Series washers and dryers, coin and DexterPay payment
           options. Pro-O3 ozone technology is coming soon to this location.
         </p>
+        <FacilityGallery ids={["washersAisle", "dryersAisle", "lounge"]} />
       </Block>
       <Block title="More than a place to wash">
         <p>
@@ -205,7 +207,7 @@ export function OzoneContent() {
 export function EquipmentContent() {
   return (
     <>
-      <Placeholder label="Ohzone’s new Dexter X-Series equipment" />
+      <FacilityPhoto id="washersCorner" />
       <Block title="New Dexter X-Series washers and dryers">
         <p>
           New Dexter X-Series washers bring modern controls and customizable cycle options to our
@@ -215,6 +217,7 @@ export function EquipmentContent() {
           Machine capacities, cycle pricing, and installed configuration will be shared once
           confirmed.
         </p>
+        <FacilityGallery ids={["washersAisle", "dryersFolding", "dryersAisle"]} />
       </Block>
       <Block title="Pay your way with DexterPay">
         <p>
@@ -795,6 +798,7 @@ export function LocationContent() {
         </p>
         <External href={directionsUrl}>Get directions</External>
       </Block>
+      <FacilityPhoto id="exterior" />
       <LocationMap />
       <LoadEstimator />
       <div className="two-grid mb-10">
@@ -835,7 +839,7 @@ export function LocationContent() {
           </div>
         </Block>
       </div>
-      <Placeholder label="Exterior of the rebuilt Ohzone Laundry" />
+      <FacilityPhoto id="lounge" />
       <Block title="Before your visit">
         <p>
           Visit us any day from 6:00 AM to 9:00 PM. Call either number above or email us if you have

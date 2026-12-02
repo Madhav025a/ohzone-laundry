@@ -16,7 +16,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { OpenNow } from "@/components/visit-tools";
 import { business, pageHead } from "@/lib/ohzone";
-import heroImage from "@/assets/laundromat-stock.asset.json";
 import laundryImage from "@/assets/laundry-reference.asset.json";
 import dogImage from "@/assets/kabuka-woodland.asset.json";
 import articlePage from "@/assets/ozone-news-page-20.asset.json";
@@ -28,9 +27,20 @@ import heroTowels from "@/assets/hero-fresh-towels.webp.asset.json";
 import heroBubbles from "@/assets/hero-ozone-bubbles.webp.asset.json";
 import heroFolding from "@/assets/hero-folding-corner.webp.asset.json";
 import heroLake from "@/assets/hero-lake-erie.webp.asset.json";
+import { facilityPhotos, FacilityGallery } from "@/components/facility-photos";
 import { HeroSlider, type HeroSlide } from "@/components/hero-slider";
 
 const heroSlides: HeroSlide[] = [
+  {
+    url: facilityPhotos.washersAisle.url,
+    alt: facilityPhotos.washersAisle.alt,
+    label: "Inside the rebuilt Ohzone Laundry",
+  },
+  {
+    url: facilityPhotos.dryersAisle.url,
+    alt: facilityPhotos.dryersAisle.alt,
+    label: "Inside the rebuilt Ohzone Laundry",
+  },
   {
     url: heroInterior.url,
     alt: "Illustrative photo of a bright modern laundromat interior with a row of front-load washers",
@@ -181,15 +191,15 @@ function Home() {
           </div>
           <figure className="photo-frame">
             <img
-              src={heroImage.url}
-              alt="Temporary illustrative laundromat stock photograph"
+              src={facilityPhotos.exterior.url}
+              alt={facilityPhotos.exterior.alt}
               loading="lazy"
             />
             <div className="photo-note">
               <Sparkles size={19} className="text-primary" /> A fresh start for your laundry day.
             </div>
             <figcaption>
-              Illustrative stock photo. Photograph of the rebuilt Ohzone facility to follow.
+              The rebuilt Ohzone Laundry on East Grandview Blvd.
             </figcaption>
           </figure>
         </div>
@@ -230,6 +240,8 @@ function Home() {
               </article>
             ))}
           </div>
+          <FacilityGallery ids={["washersCorner", "dryersFolding", "lounge"]} />
+          <p className="small-note text-center mt-3">Photos of our rebuilt Erie facility.</p>
           <div className="text-center mt-7">
             <Link className="text-link" to="/equipment">
               Explore our equipment & payments <ArrowRight size={16} />

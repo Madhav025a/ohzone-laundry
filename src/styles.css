@@ -1392,3 +1392,14 @@ details[open]::details-content { height: auto; }
 .dexterpay-poster figcaption { margin-top: .5rem; font-size: .78rem; color: var(--muted-foreground); text-align: center; }
 .dexterpay-poster figcaption a { color: var(--primary); display: inline-flex; align-items: center; gap: .15rem; }
 @media (max-width: 760px) { .dexterpay-guide { grid-template-columns: 1fr; } .dexterpay-poster { max-width: 260px; margin: 0 auto; } }
+
+.facility-photo { margin: 0 0 28px; }
+.facility-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 1rem; }
+.facility-photo figcaption { margin-top: .5rem; font-size: .78rem; color: var(--muted-foreground); }
+.facility-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.facility-tile { margin: 0; position: relative; overflow: hidden; border-radius: 1rem; }
+.facility-tile img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: transform .45s ease; }
+.facility-tile:hover img { transform: scale(1.04); }
+.facility-tile figcaption { position: absolute; inset: auto 0 0; padding: 2rem .9rem .8rem; font-size: .82rem; font-weight: 600; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .65)); }
+@media (max-width: 760px) { .facility-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .facility-gallery { grid-template-columns: 1fr; } .facility-tile img { aspect-ratio: 4 / 3; } }
