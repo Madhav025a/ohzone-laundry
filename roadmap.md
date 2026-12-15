@@ -1,4 +1,5 @@
 # Ohzone website revamp
+- [x] Add the complete 15-reason article under Home & Business with section links, visit/inquiry actions, and verified navigation.
 - [ ] Add and verify the contact form, private saved inquiries, and topic-specific links.
 - [x] Build the homepage and dedicated educational, equipment, community, and visit pages.
 - [x] Verify navigation, mobile layout, content rules, and page metadata.

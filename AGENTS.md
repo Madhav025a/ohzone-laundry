@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Website architecture
+- Keep the 15-reason article in its browser-safe content module with original numbering and full paragraphs; put current-status and performance caveats outside the supplied article.
 - Render the supplied logo through the shared site shell and derive the local favicon from its emblem; use a light footer logo surface to preserve original-color readability.
 - Use individual TanStack content routes with shared header/footer and browser-safe page content modules so every topic has a crawlable URL and unique metadata.
 - Keep business facts in a shared browser-safe data module and test numerical and supplier distinctions to prevent inaccurate content.

@@ -1407,6 +1407,29 @@ details[open]::details-content { height: auto; }
 @media (max-width: 760px) { .dexterpay-guide { grid-template-columns: 1fr; } .dexterpay-poster { max-width: 260px; margin: 0 auto; } }
 
 .facility-photo { margin: 0 0 28px; }
+.reasons-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-bottom: 36px; }
+.reasons-intro h2, .reasons-note h2, .reasons-section h2, .reasons-visit h2 { font-size: clamp(23px, 2.5vw, 32px); line-height: 1.3; margin: 12px 0 18px; }
+.reasons-intro p, .reasons-note p, .reasons-visit p { font-size: 14px; }
+.reasons-photo { margin: 0; }
+.reasons-photo img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 8px; }
+.reasons-photo figcaption { font-size: 11px; color: var(--muted-foreground); margin-top: 9px; }
+.reasons-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.reasons-note { background: var(--secondary); border-left: 3px solid var(--primary); padding: 24px 30px; border-radius: 6px; margin-bottom: 30px; }
+.reasons-note h2 { font-size: 20px; margin-top: 0; }
+.reasons-note p:last-child { margin-bottom: 0; }
+.reasons-jumps { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+.reasons-jumps a { font-size: 12px; color: var(--primary); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; background: var(--card); }
+.reasons-jumps a:hover { background: var(--secondary); }
+.reasons-section { max-width: 860px; margin: 0 auto 44px; scroll-margin-top: 120px; }
+.reasons-section ol { padding-left: 36px; list-style: decimal; }
+.reasons-section li { padding: 0 0 18px 12px; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+.reasons-section li::marker { font-size: 22px; font-weight: 750; color: var(--primary); }
+.reasons-section li p { margin: 0; font-size: 16px; line-height: 1.85; }
+.reasons-original-footer { max-width: 860px; margin: 0 auto; border-top: 2px solid var(--border); padding-top: 25px; font-size: 14px; }
+.reasons-original-footer a { color: var(--primary); text-decoration: underline; }
+.reasons-visit { padding: 32px; border-radius: 8px; background: var(--mint); margin-top: 40px; }
+.reasons-visit p svg { display: inline-block; vertical-align: middle; margin-right: 5px; }
+@media (max-width: 760px) { .reasons-intro { grid-template-columns: 1fr; gap: 24px; } .reasons-note, .reasons-visit { padding: 22px; } .reasons-section li { padding-left: 6px; } .reasons-jumps { flex-direction: column; } }
 .facility-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 1rem; }
 .facility-photo figcaption { margin-top: .5rem; font-size: .78rem; color: var(--muted-foreground); }
 .facility-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }

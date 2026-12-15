@@ -51,6 +51,7 @@ export function SiteHeader() {
                     <Link to="/storm-systems">Water Energy Storm systems</Link>
                     <Link to="/ozone-news">Dave’s OZONE NEWS article</Link>
                     <Link to="/residential-ozone-strategy">Could ozone be the next microwave?</Link>
+                    <Link to="/15-reasons-to-ohzone">15 more reasons to consider Ohzone</Link>
                   </div>
                 </div>
               ) : (
@@ -95,6 +96,9 @@ export function SiteHeader() {
             <Link to="/residential-ozone-strategy" onClick={() => setOpen(false)}>
               Ozone: the next microwave?
             </Link>
+            <Link to="/15-reasons-to-ohzone" onClick={() => setOpen(false)}>
+              15 more reasons to consider Ohzone
+            </Link>
           </nav>
         )}
       </header>
@@ -133,6 +137,7 @@ export function SiteFooter() {
               <Link to="/animal-shelter-initiative">Animal shelter initiative</Link>
               <Link to="/ozone-news">Dave’s OZONE NEWS article</Link>
               <Link to="/residential-ozone-strategy">The next microwave?</Link>
+              <Link to="/15-reasons-to-ohzone">15 more reasons to consider Ohzone</Link>
             </div>
           </div>
           <div>

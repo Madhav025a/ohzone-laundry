@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as R15ReasonsToOhzoneRouteImport } from './routes/15-reasons-to-ohzone'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AnimalShelterInitiativeRouteImport } from './routes/animal-shelter-initiative'
 import { Route as CommercialOzoneRouteImport } from './routes/commercial-ozone'
@@ -26,6 +27,11 @@ import { Route as WhyOzoneRouteImport } from './routes/why-ozone'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const R15ReasonsToOhzoneRoute = R15ReasonsToOhzoneRouteImport.update({
+  id: '/15-reasons-to-ohzone',
+  path: '/15-reasons-to-ohzone',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -92,6 +98,7 @@ const WhyOzoneRoute = WhyOzoneRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/15-reasons-to-ohzone': typeof R15ReasonsToOhzoneRoute
   '/about': typeof AboutRoute
   '/animal-shelter-initiative': typeof AnimalShelterInitiativeRoute
   '/commercial-ozone': typeof CommercialOzoneRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/15-reasons-to-ohzone': typeof R15ReasonsToOhzoneRoute
   '/about': typeof AboutRoute
   '/animal-shelter-initiative': typeof AnimalShelterInitiativeRoute
   '/commercial-ozone': typeof CommercialOzoneRoute
@@ -123,6 +131,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/15-reasons-to-ohzone': typeof R15ReasonsToOhzoneRoute
   '/about': typeof AboutRoute
   '/animal-shelter-initiative': typeof AnimalShelterInitiativeRoute
   '/commercial-ozone': typeof CommercialOzoneRoute
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/15-reasons-to-ohzone'
     | '/about'
     | '/animal-shelter-initiative'
     | '/commercial-ozone'
@@ -155,6 +165,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/15-reasons-to-ohzone'
     | '/about'
     | '/animal-shelter-initiative'
     | '/commercial-ozone'
@@ -170,6 +181,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/15-reasons-to-ohzone'
     | '/about'
     | '/animal-shelter-initiative'
     | '/commercial-ozone'
@@ -186,6 +198,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  R15ReasonsToOhzoneRoute: typeof R15ReasonsToOhzoneRoute
   AboutRoute: typeof AboutRoute
   AnimalShelterInitiativeRoute: typeof AnimalShelterInitiativeRoute
   CommercialOzoneRoute: typeof CommercialOzoneRoute
@@ -207,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/15-reasons-to-ohzone': {
+      id: '/15-reasons-to-ohzone'
+      path: '/15-reasons-to-ohzone'
+      fullPath: '/15-reasons-to-ohzone'
+      preLoaderRoute: typeof R15ReasonsToOhzoneRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -298,6 +318,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  R15ReasonsToOhzoneRoute: R15ReasonsToOhzoneRoute,
   AboutRoute: AboutRoute,
   AnimalShelterInitiativeRoute: AnimalShelterInitiativeRoute,
   CommercialOzoneRoute: CommercialOzoneRoute,
