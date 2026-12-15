@@ -25,16 +25,42 @@ export const business = {
 };
 export const directionsUrl =
   "https://www.google.com/maps/dir/?api=1&destination=1301+East+Grandview+Blvd+Erie+PA+16504";
-export function pageHead(title: string, description: string, path: string) {
-  return {
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: `https://www.ohzonelaundry.com${path}` }],
-  };
-}
+/** Short factual answers shown on the homepage; every one comes from confirmed business facts. */
+export const quickAnswers = [
+  {
+    question: "Where is Ohzone Laundry?",
+    answer: `Ohzone Laundry is a self-service laundromat at ${business.street}, ${business.city}, ${business.region} ${business.postalCode}.`,
+    to: "/location",
+    linkLabel: "Map and directions",
+  },
+  {
+    question: "What are Ohzone Laundry’s hours?",
+    answer: `Ohzone Laundry is open every day, Monday through Sunday, from ${business.hours.display.replace(" – ", " to ")}.`,
+    to: "/location",
+    linkLabel: "See hours and plan your time",
+  },
+  {
+    question: "How do I pay at Ohzone Laundry?",
+    answer: `Pay with traditional coins or with the DexterPay mobile app. In the app, select location #${business.dexterPayLocation}.`,
+    to: "/equipment",
+    linkLabel: "DexterPay in four steps",
+  },
+  {
+    question: "What machines does Ohzone Laundry have?",
+    answer: "The rebuilt laundromat has new Dexter X-Series washers and dryers, including large-capacity washers.",
+    to: "/equipment",
+    linkLabel: "Explore our equipment",
+  },
+  {
+    question: "Does Ohzone Laundry use ozone now?",
+    answer: `Not yet. Ozone technology is coming soon to this location, with ${business.ozoneSupplier} as the announced supplier.`,
+    to: "/why-ozone",
+    linkLabel: "How ozone laundry works",
+  },
+  {
+    question: "How do I contact Ohzone Laundry?",
+    answer: `Call ${business.phones.map((p) => p.display).join(" or ")}, email ${business.email}, or send a message through the contact form.`,
+    to: "/contact",
+    linkLabel: "Open the contact form",
+  },
+] as const;

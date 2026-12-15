@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, ResidentialContent } from "@/components/content-page";
-import { pageHead } from "@/lib/ohzone";
+import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/residential-ozone")({
   head: () =>
-    pageHead(
-      "Residential Ozone Laundry | Bringing Ozone Technology to Erie",
-      "Discover Dave Heberle’s residential ozone education initiative for Erie and learn about Water Energy’s Storm Deluxe home laundry system.",
-      "/residential-ozone",
-    ),
+    pageHead("/residential-ozone"),
   component: Page,
 });
 function Page() {
   return (
-    <ContentPage
+    <ContentPage path="/residential-ozone"
       title="A new way to think about home laundry"
       intro="Introducing residential ozone-assisted laundering to the Erie community."
     >

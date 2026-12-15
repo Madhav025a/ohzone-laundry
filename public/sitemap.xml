@@ -1,17 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.ohzonelaundry.com/</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/about</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/why-ozone</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/equipment</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/residential-ozone</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/commercial-ozone</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/storm-systems</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/ozone-news</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/residential-ozone-strategy</loc></url>
-  <url><loc>https://ohzone-laundry.lovable.app/15-reasons-to-ohzone</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/animal-shelter-initiative</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/location</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/contact</loc></url>
-  <url><loc>https://www.ohzonelaundry.com/privacy</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.ohzonelaundry.com/</loc>
+    <image:image><image:loc>https://ohzone-laundry.lovable.app/__l5e/assets-v1/642d28c5-0432-4784-82c1-254f254c1101/share-home.jpg</image:loc><image:title>Aisle of new Dexter washers inside the rebuilt Ohzone Laundry in Erie, PA</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/about</loc>
+    <image:image><image:loc>https://ohzone-laundry.lovable.app/__l5e/assets-v1/d6a7b189-263c-4a0d-b65c-a1b18c4128d4/share-about.jpg</image:loc><image:title>Green OZONE sign on the Ohzone Laundry building in Erie, PA</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/why-ozone</loc>
+    <image:image><image:loc>https://ohzone-laundry.lovable.app/__l5e/assets-v1/77363dee-642d-4052-8392-3c60a56d9636/share-why-ozone.jpg</image:loc><image:title>Illustrative photo of freshly folded laundry</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/equipment</loc>
+    <image:image><image:loc>https://ohzone-laundry.lovable.app/__l5e/assets-v1/5edbc742-0165-429b-a4a9-6bd4df75ce87/share-equipment.jpg</image:loc><image:title>Large-capacity Dexter washers at Ohzone Laundry</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/residential-ozone</loc>
+    <image:image><image:loc>https://ohzone-laundry.lovable.app/__l5e/assets-v1/373201b5-a197-4312-a8ae-ff956c9d675f/share-residential.jpg</image:loc><image:title>Illustrative home laundry room with a wall-mounted ozone unit</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/commercial-ozone</loc>
+    <image:image><image:loc>https://ohzone-laundry.lovable.app/__l5e/assets-v1/81c76f6a-1a84-4af8-89b7-a8e156974158/share-commercial.jpg</image:loc><image:title>Storm OPL Deluxe ozone units above a commercial washer</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/storm-systems</loc>
+    <image:image><image:loc>https://ohzone-laundry.lovable.app/__l5e/assets-v1/81c76f6a-1a84-4af8-89b7-a8e156974158/share-commercial.jpg</image:loc><image:title>Storm OPL Deluxe ozone units above a commercial washer</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/ozone-news</loc>
+    <image:image><image:loc>https://ohzone-laundry.lovable.app/__l5e/assets-v1/4298da22-4365-4793-816f-3490ccae20d1/share-ozone-news.jpg</image:loc><image:title>Opening page of Dave Heberle's OZONE NEWS article</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/residential-ozone-strategy</loc>
+    <image:image><image:loc>https://ohzone-laundry.lovable.app/__l5e/assets-v1/a9892d4e-08fb-4de4-ae96-4912b2c7b89b/share-strategy.jpg</image:loc><image:title>Illustrative 1970s kitchen with a countertop microwave oven</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/15-reasons-to-ohzone</loc>
+    <image:image><image:loc>https://ohzone-laundry.lovable.app/__l5e/assets-v1/642d28c5-0432-4784-82c1-254f254c1101/share-home.jpg</image:loc><image:title>Aisle of new Dexter washers inside the rebuilt Ohzone Laundry in Erie, PA</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/animal-shelter-initiative</loc>
+    <image:image><image:loc>https://ohzone-laundry.lovable.app/__l5e/assets-v1/d9a0872c-3d4b-4685-9bf8-56e8a87d90d3/share-shelter.jpg</image:loc><image:title>Kabuka, Dave Heberle's Anatolian Shepherd</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/location</loc>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/contact</loc>
+  </url>
+  <url>
+    <loc>https://www.ohzonelaundry.com/privacy</loc>
+  </url>
 </urlset>

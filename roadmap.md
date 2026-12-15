@@ -18,3 +18,5 @@
 - [x] Add an illustrative comparison, adjustable savings calculator, and animated ozone sequence.
 - [x] Add the detergent checker, clickable seven-step rescue guide, photo motion, smooth FAQs, and back to top.
 - [x] Verify interactive flows on desktop and mobile and save the update.
+- [x] Full search and sharing upgrade: per-page titles, share images, structured data, sitemap, crawler rules, related links, quick answers — official address www.ohzonelaundry.com.
+- [ ] Connect www.ohzonelaundry.com to this site — waiting on the owner; until then search engines are pointed at the old site.

@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContentPage, EquipmentContent } from "@/components/content-page";
-import { pageHead } from "@/lib/ohzone";
+import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/equipment")({
   head: () =>
-    pageHead(
-      "Modern Dexter Washers & Dryers | Ohzone Laundry",
-      "Explore new Dexter X-Series washers and dryers at Ohzone Laundry, plus traditional coin payments and official DexterPay app instructions.",
-      "/equipment",
-    ),
+    pageHead("/equipment"),
   component: Page,
 });
 function Page() {
   return (
-    <ContentPage
+    <ContentPage path="/equipment"
       title="Modern machines, convenient payments"
       intro="New Dexter X-Series washers and dryers. Traditional coins or DexterPay."
     >

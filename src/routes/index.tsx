@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OpenNow } from "@/components/visit-tools";
-import { business, pageHead } from "@/lib/ohzone";
+import { business, quickAnswers } from "@/lib/ohzone";
+import { pageHead } from "@/lib/seo";
 import laundryImage from "@/assets/laundry-reference.asset.json";
 import dogImage from "@/assets/kabuka-woodland.asset.json";
 import articlePage from "@/assets/ozone-news-page-20.asset.json";
@@ -68,40 +69,7 @@ const heroSlides: HeroSlide[] = [
   },
 ];
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...pageHead(
-      "Ohzone Laundry | Modern Ozone Laundromat in Erie, PA",
-      "Visit Ohzone Laundry in Erie daily from 6 AM to 10 PM. Modern Dexter machines, coins or DexterPay, with Pro-O3 ozone technology coming soon.",
-      "/",
-    ),
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          name: business.name,
-          url: "https://www.ohzonelaundry.com/",
-          telephone: business.phones[0]?.display,
-          email: business.email,
-          openingHoursSpecification: {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: business.hours.days,
-            opens: business.hours.opens,
-            closes: business.hours.closes,
-          },
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: business.street,
-            addressLocality: business.city,
-            addressRegion: business.region,
-            postalCode: business.postalCode,
-            addressCountry: "US",
-          },
-        }),
-      },
-    ],
-  }),
+  head: () => pageHead("/"),
   component: Home,
 });
 function Home() {
@@ -514,6 +482,27 @@ function Home() {
               Original photo from his guide; woodland background extended with AI.
             </figcaption>
           </figure>
+        </div>
+      </section>
+      <section className="section" aria-labelledby="answers-heading">
+        <div className="site-container">
+          <div className="center-heading">
+            <div className="eyebrow">GOOD TO KNOW</div>
+            <h2 className="section-heading" id="answers-heading">
+              Quick answers about Ohzone Laundry
+            </h2>
+          </div>
+          <div className="answers-grid">
+            {quickAnswers.map((item) => (
+              <article className="feature-card answer-card" key={item.question}>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+                <Link className="text-link" to={item.to}>
+                  {item.linkLabel} <ArrowRight size={16} />
+                </Link>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
       <section className="visit-band">

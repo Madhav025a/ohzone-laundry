@@ -19,7 +19,9 @@ import { CommercialCalculator } from "@/components/commercial-calculator";
 import { LocationMap } from "@/components/location-map";
 import { OzoneSequence, WashComparison, SavingsCalculator } from "@/components/ozone-tools";
 import { RescueStepper, DetergentChecker } from "@/components/community-tools";
-import { classifyRescuedDetergent, rescueGuide, type DetergentCondition } from "@/lib/rescue-guide";
+import { classifyRescuedDetergent, rescueGuide, rescueSteps, type DetergentCondition } from "@/lib/rescue-guide";
+import { RelatedPages } from "@/components/related-pages";
+import type { PagePath } from "@/lib/seo";
 import { DexterPayGuide } from "@/components/dexterpay-guide";
 import { FacilityPhoto, FacilityGallery } from "@/components/facility-photos";
 import kabuka from "@/assets/kabuka-woodland.asset.json";
@@ -36,11 +38,14 @@ import consolidate from "@/assets/rescue-consolidate.asset.json";
 import bottle from "@/assets/rescue-bottle.asset.json";
 import delivery from "@/assets/rescue-delivery.asset.json";
 import containers from "@/assets/rescue-containers.asset.json";
+const rescueStepPhotos = [collection, cut, cut, collect, consolidate, bottle, delivery];
 export function ContentPage({
+  path,
   title,
   intro,
   children,
 }: {
+  path: PagePath;
   title: string;
   intro: string;
   children: ReactNode;
@@ -49,17 +54,20 @@ export function ContentPage({
     <main>
       <section className="page-heading">
         <div className="site-container">
-          <div className="breadcrumb">
+          <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
-            <ChevronRight size={12} />
-            <span>{title}</span>
-          </div>
+            <ChevronRight size={12} aria-hidden="true" />
+            <span aria-current="page">{title}</span>
+          </nav>
           <h1>{title}</h1>
           <p>{intro}</p>
         </div>
       </section>
       <section className="section">
-        <div className="site-container content-stack">{children}</div>
+        <div className="site-container content-stack">
+          {children}
+          <RelatedPages path={path} />
+        </div>
       </section>
     </main>
   );
@@ -234,6 +242,7 @@ export function EquipmentContent() {
           <External href="https://www.dexter.com/vended-laundry/dexterpay/">
             Dexter’s payment guide
           </External>
+          <External href="https://www.dexter.com/">Dexter Laundry, the manufacturer</External>
         </div>
       </Block>
       <Block title="Common questions">
@@ -508,6 +517,13 @@ export function NewsContent() {
           <strong>By Dave Heberle · OZONE NEWS · Volume 53, Number 6 · November 2025</strong>
         </p>
         <p>
+          OZONE NEWS is the magazine of the{" "}
+          <a className="text-primary underline" href="https://www.ioa-pag.org/" target="_blank" rel="noreferrer">
+            International Ozone Association
+          </a>
+          , which gave permission to display these two pages.
+        </p>
+        <p>
           Dave explores how ozone-assisted laundering is evolving beyond commercial and
           institutional facilities and entering residential laundry. His article considers the
           technology’s development, compact home units, barriers to wider adoption, and how
@@ -627,50 +643,9 @@ export function ShelterContent() {
           Shelters” guide.
         </p>
       </Block>
-      <RescueStepper steps={[
-          {
-            title: "Gather and drain",
-            copy: "With the owner’s permission, stand discarded bottles upright so remaining detergent drains to the bottom overnight.",
-            asset: collection,
-            alt: "Discarded detergent bottles collected in a recycling bin",
-          },
-          {
-            title: "Cut",
-            copy: "The owner, attendant, or organizer carefully separates bottle bottoms from upper portions. Keep the work surface clean and handle tools cautiously.",
-            asset: cut,
-            alt: "Cut detergent bottle bottoms with collection tools",
-          },
-          {
-            title: "Evaluate",
-            copy: "Exclude dried, tacky, or empty residue. Assess small scrapable amounts carefully. Medium and larger usable amounts may be collected when they meet shelter requirements. Keep watery detergent out of the main shelter collection.",
-            asset: cut,
-            alt: "Bottle bottoms used to evaluate remaining detergent",
-          },
-          {
-            title: "Collect",
-            copy: "Pour or scrape acceptable detergent into the main collection bottle. Keep other products separate; never add bleach or other cleaning chemicals.",
-            asset: collect,
-            alt: "Transferring remaining detergent into a collection bottle",
-          },
-          {
-            title: "Consolidate",
-            copy: "When the main bottle is about three-quarters full, transfer it to a clear pitcher and inspect its consistency again.",
-            asset: consolidate,
-            alt: "Blue rescued detergent being poured into a clear pitcher",
-          },
-          {
-            title: "Bottle",
-            copy: "Transfer approved detergent into clean, inspected reusable bottles. Fill below the neck and securely close each leakproof top. Follow applicable repackaging and labeling requirements.",
-            asset: bottle,
-            alt: "Pouring rescued detergent from a pitcher into small delivery bottles",
-          },
-          {
-            title: "Box and deliver",
-            copy: "Arrange bottles in sturdy carrying boxes and deliver only to the shelter that approved the detergent. Agree on returning empty containers for reuse.",
-            asset: delivery,
-            alt: "Rescued detergent bottles arranged in carrying boxes for shelter delivery",
-          },
-        ]} />
+      <RescueStepper
+        steps={rescueSteps.map((step, i) => ({ ...step, asset: rescueStepPhotos[i] ?? collection }))}
+      />
       <DetergentChecker />
       <Block title="Make the collection easy to understand">
         <GuidePhoto

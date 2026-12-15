@@ -37,7 +37,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           key={slide.url}
           className={i === index ? "hero-photo hero-photo-active" : "hero-photo"}
           src={slide.url}
-          alt={i === index ? slide.alt : ""}
+          alt={slide.alt}
           aria-hidden={i !== index}
           loading={i === 0 ? undefined : "lazy"}
           fetchPriority={i === 0 ? "high" : undefined}

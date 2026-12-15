@@ -43,3 +43,4 @@ use the editor.
 - Keep educational comparisons explicitly illustrative and use the same photograph without simulated cleaning changes; no unsupplied efficacy evidence is implied.
 - Identify shared buttons with data-slot="button" so page-level prose spacing also applies to linked and grouped actions without affecting navigation.
 - Keep contact validation in a shared browser-safe schema and submit through a public write-only server function; private inquiries have no visitor read access, with database-backed throttling and idempotent submission IDs.
+- Build every route's head (title, share tags, canonical, JSON-LD) from the page registry in src/lib/seo.ts and keep public/sitemap.xml in step with it; one tested source prevents metadata drift. No FAQPage schema.
