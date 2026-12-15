@@ -133,7 +133,7 @@
 }
 .site-logo {
   display: block;
-  width: 210px;
+  width: 180px;
   height: auto;
   aspect-ratio: 1042 / 374;
   object-fit: contain;
@@ -883,7 +883,7 @@ details p {
     height: 70px;
   }
   .site-logo {
-    width: 180px;
+    width: 155px;
   }
   .hero {
     min-height: 590px;
