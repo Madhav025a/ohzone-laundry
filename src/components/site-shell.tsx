@@ -4,6 +4,7 @@ import { ArrowUpRight, MapPin, Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { business } from "@/lib/ohzone";
 import { OpenNow, BackToTop } from "@/components/visit-tools";
+import logoAsset from "@/assets/ohzone-logo-transparent.png.asset.json";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Ohzone" },
@@ -17,11 +18,7 @@ const nav = [
 export function Wordmark() {
   return (
     <Link to="/" className="wordmark" aria-label="Ohzone Laundry home">
-      <span className="logo-main">
-        oh<em>zone</em>
-        <span className="text-primary">.</span>
-      </span>
-      <span className="logo-sub">LAUNDRY</span>
+      <img className="site-logo" src={logoAsset.url} width={1042} height={374} alt="Ohzone Laundry — Fresh Thinking. Better Laundry." />
     </Link>
   );
 }
