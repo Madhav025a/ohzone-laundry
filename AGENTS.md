@@ -35,6 +35,7 @@ use the editor.
 - Use individual TanStack content routes with shared header/footer and browser-safe page content modules so every topic has a crawlable URL and unique metadata.
 - Keep business facts in a shared browser-safe data module and test numerical and supplier distinctions to prevent inaccurate content.
 - Keep uploaded and downloaded photography in Lovable Assets pointer files; separate illustrative stock photos from actual facility and product photography.
+- Wrap every asset pointer url in absoluteAssetUrl from src/lib/asset-origin.ts (tested); relative /__l5e paths only resolve on Lovable hosting, and the site is also self-hosted from GitHub.
 - Keep this website informational: link to official payment and manufacturer services rather than implementing payments or inventing article downloads.
 - Use an accessible Radix dialog with page and zoom controls for authorized article snapshots so magazine pages remain readable without distributing unsupplied files.
 - Keep detergent suitability categories in a tested guide module and render the same rules in the initiative page to avoid diverging safety guidance.

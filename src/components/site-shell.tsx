@@ -1,3 +1,4 @@
+import { absoluteAssetUrl } from "@/lib/asset-origin";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, MapPin, Menu, X, ChevronDown } from "lucide-react";
@@ -18,7 +19,7 @@ const nav = [
 export function Wordmark() {
   return (
     <Link to="/" className="wordmark" aria-label="Ohzone Laundry home">
-      <img className="site-logo" src={logoAsset.url} width={1042} height={374} alt="Ohzone Laundry — Fresh Thinking. Better Laundry." />
+      <img className="site-logo" src={absoluteAssetUrl(logoAsset.url)} width={1042} height={374} alt="Ohzone Laundry — Fresh Thinking. Better Laundry." />
     </Link>
   );
 }

@@ -1,3 +1,4 @@
+import { absoluteAssetUrl } from "@/lib/asset-origin";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,7 +11,7 @@ export function RescueStepper({ steps }: { steps: RescueStep[] }) {
   const step = steps[active];
   if (!step) return null;
   return <section className="interactive-tool" aria-label="Seven-step detergent rescue guide"><div className="step-nav">{steps.map((item, i) => <Button variant={i === active ? "default" : "outline"} key={item.title} aria-pressed={active === i} onClick={() => setActive(i)}>{i + 1}. {item.title}</Button>)}</div>
-    <div className="rescue-active" key={active}><div role="status"><span className="eyebrow">STEP {active + 1} OF {steps.length}</span><h3>{step.title}</h3><p>{step.copy}</p></div><figure><img src={step.asset.url} alt={step.alt} loading="lazy" /><figcaption>Photograph from Dave Heberle’s detergent rescue guide.</figcaption></figure></div>
+    <div className="rescue-active" key={active}><div role="status"><span className="eyebrow">STEP {active + 1} OF {steps.length}</span><h3>{step.title}</h3><p>{step.copy}</p></div><figure><img src={absoluteAssetUrl(step.asset.url)} alt={step.alt} loading="lazy" /><figcaption>Photograph from Dave Heberle’s detergent rescue guide.</figcaption></figure></div>
     <div className="step-controls"><Button size="icon" variant="outline" aria-label="Previous rescue step" title="Previous step" disabled={active === 0} onClick={() => setActive(active - 1)}><ArrowLeft /></Button><span>{active + 1} / {steps.length}</span><Button size="icon" variant="outline" aria-label="Next rescue step" title="Next step" disabled={active === steps.length - 1} onClick={() => setActive(active + 1)}><ArrowRight /></Button></div>
   </section>;
 }

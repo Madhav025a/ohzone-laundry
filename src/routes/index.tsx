@@ -1,3 +1,4 @@
+import { absoluteAssetUrl } from "@/lib/asset-origin";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -43,27 +44,27 @@ const heroSlides: HeroSlide[] = [
     label: "Inside the rebuilt Ohzone Laundry",
   },
   {
-    url: heroInterior.url,
+    url: absoluteAssetUrl(heroInterior.url),
     alt: "Illustrative photo of a bright modern laundromat interior with a row of front-load washers",
     label: "Illustrative photo · not the Ohzone facility",
   },
   {
-    url: heroBubbles.url,
+    url: absoluteAssetUrl(heroBubbles.url),
     alt: "Illustrative photo of oxygen bubbles rising through clear blue water",
     label: "Illustrative photo · oxygen in water",
   },
   {
-    url: heroFolding.url,
+    url: absoluteAssetUrl(heroFolding.url),
     alt: "Illustrative photo of a laundromat folding counter with a basket of clean laundry",
     label: "Illustrative photo · not the Ohzone facility",
   },
   {
-    url: heroTowels.url,
+    url: absoluteAssetUrl(heroTowels.url),
     alt: "Illustrative photo of a stack of freshly washed fluffy towels",
     label: "Illustrative photo",
   },
   {
-    url: heroLake.url,
+    url: absoluteAssetUrl(heroLake.url),
     alt: "Illustrative photo of a calm Great Lakes shoreline at sunrise",
     label: "Illustrative photo · Lake Erie inspiration",
   },
@@ -221,7 +222,7 @@ function Home() {
         <div className="site-container split">
           <figure className="photo-frame">
             <img
-              src={laundryImage.url}
+              src={absoluteAssetUrl(laundryImage.url)}
               alt="Illustrative stock photograph of freshly folded towels"
               loading="lazy"
             />
@@ -308,7 +309,7 @@ function Home() {
             <article className="product-card">
               <figure className="home-product-photo unit-photo">
                 <img
-                  src={stormPhoto.url}
+                  src={absoluteAssetUrl(stormPhoto.url)}
                   alt="Water Energy Storm Deluxe residential ozone laundry unit"
                   loading="lazy"
                 />
@@ -327,7 +328,7 @@ function Home() {
             <article className="product-card">
               <figure className="home-product-photo unit-photo">
                 <img
-                  src={stormOplUnit.url}
+                  src={absoluteAssetUrl(stormOplUnit.url)}
                   alt="Water Energy Storm OPL Deluxe commercial ozone laundry unit"
                   loading="lazy"
                 />
@@ -380,7 +381,7 @@ function Home() {
             <Link to="/ozone-news" aria-label="Read Dave’s OZONE NEWS article">
               <img
                 className="home-article-thumbnail"
-                src={articlePage.url}
+                src={absoluteAssetUrl(articlePage.url)}
                 alt="Opening page of Dave Heberle’s OZONE NEWS article"
                 loading="lazy"
               />
@@ -401,7 +402,7 @@ function Home() {
         <div className="site-container split">
           <figure className="photo-frame photo-contain">
             <img
-              src={kitchen70s.url}
+              src={absoluteAssetUrl(kitchen70s.url)}
               alt="Illustrative photo of a 1970s home kitchen with a wood-grain countertop microwave oven"
               loading="lazy"
             />
@@ -473,7 +474,7 @@ function Home() {
           </div>
           <figure className="photo-frame kabuka-photo">
             <img
-              src={dogImage.url}
+              src={absoluteAssetUrl(dogImage.url)}
               alt="Kabuka, Dave Heberle’s Anatolian Shepherd, rescued through The ANNA Shelter"
               loading="lazy"
             />

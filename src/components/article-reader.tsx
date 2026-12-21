@@ -1,3 +1,4 @@
+import { absoluteAssetUrl } from "@/lib/asset-origin";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, ZoomIn, ZoomOut, X, BookOpen } from "lucide-react";
@@ -13,7 +14,7 @@ export function ArticleReader() {
     <Dialog.Root>
       <div className="article-preview">
         <img
-          src={page20.url}
+          src={absoluteAssetUrl(page20.url)}
           alt="Opening page of Dave Heberle’s OZONE NEWS article, printed page 20"
           loading="lazy"
         />
@@ -92,7 +93,7 @@ export function ArticleReader() {
           <div className="reader-scroll">
             <img
               className={zoom ? "reader-image reader-image-zoom" : "reader-image"}
-              src={asset.url}
+              src={absoluteAssetUrl(asset.url)}
               alt={`OZONE NEWS article printed page ${20 + page}`}
             />
           </div>

@@ -1,3 +1,4 @@
+import { absoluteAssetUrl } from "@/lib/asset-origin";
 import { Download, MapPin, CreditCard, BellRing, ArrowUpRight } from "lucide-react";
 import { business } from "@/lib/ohzone";
 import poster from "@/assets/dexterpay-poster.webp.asset.json";
@@ -38,11 +39,11 @@ export function DexterPayGuide() {
         </p>
       </div>
       <figure className="dexterpay-poster">
-        <a href={poster.url} target="_blank" rel="noreferrer" aria-label="Open the official DexterPay poster full size">
-          <img src={poster.url} alt="Official DexterPay instruction poster for Ohzone Laundry, location 12513" loading="lazy" />
+        <a href={absoluteAssetUrl(poster.url)} target="_blank" rel="noreferrer" aria-label="Open the official DexterPay poster full size">
+          <img src={absoluteAssetUrl(poster.url)} alt="Official DexterPay instruction poster for Ohzone Laundry, location 12513" loading="lazy" />
         </a>
         <figcaption>
-          Official in-store poster · <a href={poster.url} target="_blank" rel="noreferrer">view full size <ArrowUpRight size={12} /></a>
+          Official in-store poster · <a href={absoluteAssetUrl(poster.url)} target="_blank" rel="noreferrer">view full size <ArrowUpRight size={12} /></a>
         </figcaption>
       </figure>
     </div>

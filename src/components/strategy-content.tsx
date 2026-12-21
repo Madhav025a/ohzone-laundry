@@ -1,3 +1,4 @@
+import { absoluteAssetUrl } from "@/lib/asset-origin";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
@@ -97,7 +98,7 @@ export function StrategyContent() {
             </p>
           </div>
           <figure className="guide-photo side-photo">
-            <img src={kitchen70s.url} alt="1970s kitchen with a wood-grain countertop microwave oven" loading="lazy" />
+            <img src={absoluteAssetUrl(kitchen70s.url)} alt="1970s kitchen with a wood-grain countertop microwave oven" loading="lazy" />
             <figcaption>Illustrative photo of a 1970s home kitchen microwave.</figcaption>
           </figure>
         </div>
@@ -110,7 +111,7 @@ export function StrategyContent() {
             <Timeline items={microwaveTimeline} label="Microwave adoption milestones" />
           </div>
           <figure className="guide-photo side-photo">
-            <img src={speedyWeeny.url} alt="1940s photograph of a woman using the Radio Chef Speedy Weeny microwave vending machine" loading="lazy" />
+            <img src={absoluteAssetUrl(speedyWeeny.url)} alt="1940s photograph of a woman using the Radio Chef Speedy Weeny microwave vending machine" loading="lazy" />
             <figcaption>Historical photograph of the “Speedy Weeny” microwave vending machine, supplied in Dave’s article.</figcaption>
           </figure>
         </div>
@@ -180,7 +181,7 @@ export function StrategyContent() {
             </p>
           </div>
           <figure className="guide-photo side-photo">
-            <img src={homeLaundry.url} alt="Home laundry room with a wall-mounted ozone unit above the washer" loading="lazy" />
+            <img src={absoluteAssetUrl(homeLaundry.url)} alt="Home laundry room with a wall-mounted ozone unit above the washer" loading="lazy" />
             <figcaption>Illustrative concept image of a home laundry room.</figcaption>
           </figure>
         </div>
@@ -230,7 +231,7 @@ export function StrategyContent() {
 
       <Block title="It’s not only laundering that’s currently being helped by ozone — other industries rely on ozone in major ways, including:">
         <figure className="guide-photo wide-photo">
-          <img src={waterTreatment.url} alt="Water treatment plant with stainless steel ozone generators and blue pipes" loading="lazy" />
+          <img src={absoluteAssetUrl(waterTreatment.url)} alt="Water treatment plant with stainless steel ozone generators and blue pipes" loading="lazy" />
           <figcaption>Illustrative photo of ozone equipment at a water treatment plant.</figcaption>
         </figure>
         <Points items={industries} />
@@ -265,7 +266,7 @@ export function StrategyContent() {
             </div>
           </div>
           <figure className="guide-photo unit-photo side-unit">
-            <img src={stormDeluxeUnit.url} alt="Water Energy Storm Deluxe residential ozone laundry unit" loading="lazy" />
+            <img src={absoluteAssetUrl(stormDeluxeUnit.url)} alt="Water Energy Storm Deluxe residential ozone laundry unit" loading="lazy" />
             <figcaption>Water Energy Storm Deluxe. Manufacturer product image.</figcaption>
           </figure>
         </div>
@@ -294,7 +295,7 @@ export function StrategyContent() {
             </div>
           </div>
           <figure className="guide-photo unit-photo side-unit">
-            <img src={stormOplUnit.url} alt="Water Energy Storm OPL Deluxe commercial ozone laundry unit" loading="lazy" />
+            <img src={absoluteAssetUrl(stormOplUnit.url)} alt="Water Energy Storm OPL Deluxe commercial ozone laundry unit" loading="lazy" />
             <figcaption>Water Energy Storm OPL Deluxe. Manufacturer product image.</figcaption>
           </figure>
         </div>

@@ -1,3 +1,4 @@
+import { ASSET_ORIGIN, absoluteAssetUrl } from "@/lib/asset-origin";
 import { business, directionsUrl } from "./ohzone";
 import { rescueSteps } from "./rescue-guide";
 import logo from "@/assets/ohzone-logo-transparent.png.asset.json";
@@ -13,8 +14,7 @@ import shareShelter from "@/assets/share-shelter.jpg.asset.json";
 
 /** Official address chosen by the owner; canonical, og:url, schema and sitemap all use it. */
 export const SITE_URL = "https://www.ohzonelaundry.com";
-/** Share images load from the published app address so previews work whichever domain is connected. */
-export const ASSET_ORIGIN = "https://ohzone-laundry.lovable.app";
+export { ASSET_ORIGIN };
 
 type PageSeo = {
   title: string;
@@ -26,7 +26,7 @@ type PageSeo = {
   related: readonly string[];
 };
 
-const img = (asset: { url: string }, alt: string) => ({ url: `${ASSET_ORIGIN}${asset.url}`, alt });
+const img = (asset: { url: string }, alt: string) => ({ url: absoluteAssetUrl(asset.url), alt });
 
 export const pages = {
   "/": {
@@ -205,7 +205,7 @@ export function siteSchema(): object[] {
       description:
         "Self-service laundromat in Erie, Pennsylvania with new Dexter X-Series washers and dryers. Ozone technology is coming soon to this location.",
       url: `${SITE_URL}/`,
-      logo: `${ASSET_ORIGIN}${logo.url}`,
+      logo: absoluteAssetUrl(logo.url),
       image: [pages["/"].image.url, pages["/about"].image.url, pages["/equipment"].image.url],
       telephone: phone(business.phones[0]?.href ?? ""),
       email: business.email,

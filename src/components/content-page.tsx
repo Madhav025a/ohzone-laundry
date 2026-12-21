@@ -1,3 +1,4 @@
+import { absoluteAssetUrl } from "@/lib/asset-origin";
 import { Link } from "@tanstack/react-router";
 import {
   ChevronRight,
@@ -281,7 +282,7 @@ export function ResidentialContent() {
       </Block>
       <GuidePhoto
         className="wide-photo"
-        url={homeConcept.url}
+        url={absoluteAssetUrl(homeConcept.url)}
         alt="A bright home laundry room with a front-load washer and dryer and a wall-mounted ozone laundry unit"
         caption="Illustrative concept image of a home laundry room with a wall-mounted ozone unit. Not an Ohzone facility or a real Erie home."
       />
@@ -329,7 +330,7 @@ export function ResidentialContent() {
           </div>
           <GuidePhoto
             className="unit-photo side-unit"
-            url={stormDeluxeUnit.url}
+            url={absoluteAssetUrl(stormDeluxeUnit.url)}
             alt="Water Energy Storm Deluxe residential ozone laundry unit"
             caption="Water Energy Storm Deluxe. Manufacturer product image, shown for education only."
           />
@@ -359,7 +360,7 @@ export function ResidentialContent() {
           </div>
           <GuidePhoto
             className="side-photo"
-            url={stormPhoto.url}
+            url={absoluteAssetUrl(stormPhoto.url)}
             alt="Water Energy Storm Deluxe unit mounted above a residential washing machine"
             caption="Actual photograph supplied in Dave’s Erie residential laundering document. This is a home installation, not Ohzone’s Pro-O3 system."
           />
@@ -411,7 +412,7 @@ export function CommercialContent() {
         </Button>
       </Block>
       <GuidePhoto
-        url={stormOplInstallation.url}
+        url={absoluteAssetUrl(stormOplInstallation.url)}
         alt="Two Storm OPL Deluxe units wall-mounted above a commercial washer in a laundry facility"
         caption="Storm OPL Deluxe units installed above a commercial washer. Photograph of a Water Energy installation — not Ohzone’s facility or equipment."
       />
@@ -478,7 +479,7 @@ export function StormContent() {
           <article key={p.name} className="product-card">
             <GuidePhoto
               className="unit-photo"
-              url={p.photo.url}
+              url={absoluteAssetUrl(p.photo.url)}
               alt={`${p.name} ozone laundry unit`}
               caption={p.caption}
             />
@@ -494,7 +495,7 @@ export function StormContent() {
         ))}
       </div>
       <GuidePhoto
-        url={stormOplInstallation.url}
+        url={absoluteAssetUrl(stormOplInstallation.url)}
         alt="Two Storm OPL Deluxe units wall-mounted above a commercial washer in a laundry facility"
         caption="Storm OPL Deluxe units wall-mounted above a commercial washer. Photograph of a Water Energy installation — not Ohzone’s facility or equipment."
       />
@@ -593,7 +594,7 @@ export function ShelterContent() {
       <div className="shelter-intro-photo">
         <GuidePhoto
           className="kabuka-photo"
-          url={kabuka.url}
+          url={absoluteAssetUrl(kabuka.url)}
           alt="Kabuka, Dave Heberle’s Anatolian Shepherd"
           caption="Kabuka, Dave’s Anatolian Shepherd, rescued from and by The ANNA Shelter in Erie. Original photo from Dave’s guide; woodland background extended with AI."
         />
@@ -649,7 +650,7 @@ export function ShelterContent() {
       <DetergentChecker />
       <Block title="Make the collection easy to understand">
         <GuidePhoto
-          url={rescueSign.url}
+          url={absoluteAssetUrl(rescueSign.url)}
           alt="Laundry Detergent Rescue collection sign"
           caption="The actual collection sign from Dave’s guide."
         />
@@ -660,7 +661,7 @@ export function ShelterContent() {
       </Block>
       <Block title="Give containers another purpose">
         <GuidePhoto
-          url={containers.url}
+          url={absoluteAssetUrl(containers.url)}
           alt="Small reusable detergent bottles with removed manufacturer labels"
           caption="Reusable delivery containers shown in Dave’s guide."
         />

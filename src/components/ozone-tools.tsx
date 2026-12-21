@@ -1,3 +1,4 @@
+import { absoluteAssetUrl } from "@/lib/asset-origin";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Droplets, Wind, Zap, WashingMachine, Snowflake, Thermometer, Flame, FlaskConical, Sparkles, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,7 @@ export function WashComparison() {
     <h2 id="comparison-heading">Before & after: a change in approach</h2>
     <p className="small-note">Illustrative process comparison using the same stock towel photograph on both sides. Ozone doesn’t change how clothes look—the icons show what changes in the wash process instead.Not before/after test results or a claim that one wash cleans better. Ozone is coming soon to Ohzone.</p>
     <div className="wash-comparison" ref={(node) => { node?.style.setProperty("--comparison-position", `${position}%`); }}>
-      <img src={laundry.url} alt="Illustrative stock photograph of folded towels; no measured cleaning comparison" loading="lazy" />
+      <img src={absoluteAssetUrl(laundry.url)} alt="Illustrative stock photograph of folded towels; no measured cleaning comparison" loading="lazy" />
       <div className="comparison-after-layer" aria-hidden="true">
         <span className="comparison-tag after">After · ozone-assisted</span>
         {[12, 28, 46, 64, 82].map((left, i) => <span key={left} className="ozone-bubble" style={{ left: `${left}%`, animationDelay: `${i * 0.7}s` }} />)}
@@ -39,7 +40,7 @@ export function WashComparison() {
         <span className="comparison-badge after" style={{ top: "44%", right: "14%" }}><Leaf />Potentially less detergent</span>
         <span className="comparison-badge after" style={{ top: "66%", right: "6%" }}><Sparkles />Ozone oxidizes odor compounds</span>
       </div>
-      <div className="comparison-before"><img src={laundry.url} alt="" loading="lazy" />
+      <div className="comparison-before"><img src={absoluteAssetUrl(laundry.url)} alt="" loading="lazy" />
         <div className="comparison-before-layer" aria-hidden="true">
           <span className="comparison-tag before">Before · conventional</span>
           {[14, 34, 54].map((left, i) => <span key={left} className="steam-wisp" style={{ left: `${left}%`, animationDelay: `${i * 0.9}s` }} />)}
